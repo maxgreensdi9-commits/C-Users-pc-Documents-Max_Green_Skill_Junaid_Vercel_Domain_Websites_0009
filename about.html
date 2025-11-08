@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Max Green Skill Development Organisation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --rainbow-1: #FF6B6B;
+            --rainbow-2: #4ECDC4;
+            --rainbow-3: #45B7D1;
+            --rainbow-4: #96CEB4;
+            --rainbow-5: #FFEAA7;
+            --rainbow-6: #DDA0DD;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow-x: hidden;
+        }
+        
+        .rainbow-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                var(--rainbow-1) 0%, 
+                var(--rainbow-2) 20%, 
+                var(--rainbow-3) 40%, 
+                var(--rainbow-4) 60%, 
+                var(--rainbow-5) 80%, 
+                var(--rainbow-6) 100%);
+            opacity: 0.1;
+            z-index: -1;
+            animation: rainbowShift 20s infinite alternate;
+        }
+        
+        @keyframes rainbowShift {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            height: 70px;
+            width: 70px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-right: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .logo-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        .logo-subtitle {
+            font-size: 12px;
+            color: var(--dark);
+            margin-top: -5px;
+            font-weight: 500;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        nav ul li a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* Page Styles */
+        .page-hero {
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            margin-bottom: 60px;
+        }
+        
+        .page-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .page-hero p {
+            font-size: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .page-content {
+            padding: 40px 0;
+        }
+        
+        /* Section Styles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--dark);
+            display: inline-block;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        /* Journey Section */
+        .journey-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            border-radius: 15px;
+            margin: 60px 0;
+            text-align: center;
+        }
+        
+        .journey-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .years-badge {
+            font-size: 72px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .years-text {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .years-period {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            display: inline-block;
+        }
+        
+        .journey-description {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        /* About Content */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 28px;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Mission Vision Section */
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .mission-card, .vision-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .mission-card:hover, .vision-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .mission-card h3, .vision-card h3 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .mission-card p, .vision-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: white;
+            padding: 60px 0;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 60px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .stat-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .member-image {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .team-member:hover .member-image img {
+            transform: scale(1.1);
+        }
+        
+        .member-info {
+            padding: 20px;
+        }
+        
+        .member-info h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .member-info p {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .footer-col p {
+            margin-bottom: 15px;
+            color: #bbb;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            .mobile-menu {
+                display: none;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .mobile-menu.active {
+                display: block;
+            }
+            
+            .page-hero h1 {
+                font-size: 36px;
+            }
+            
+            .page-hero p {
+                font-size: 18px;
+            }
+            
+            .years-badge {
+                font-size: 48px;
+            }
+            
+            .years-text {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="rainbow-bg"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-img">
+                    <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwHLIlym&_nc_oc=Adk0iLmAgMnZ-0P9N7kv0yTHEKQle5I4JHXOjNRHcidPcm8DU1oD-VWN9sFtPmJqO-k&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=_4QBYUoVNFMALReAFGgtLQ&oh=00_AfgZ9lA-1eeGEMyo6KTVvZ6VDA_ReBO0eDsn_BGClW2c_Q&oe=6914D6D3" alt="Max Green Logo">
+                </div>
+                <div>
+                    <div class="logo-text">MAX <span>GREEN</span></div>
+                    <div class="logo-subtitle">Skill Development Organisation</div>
+                </div>
+            </a>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="mobile-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="curriculum.html">Curriculum</a></li>
+                    <li><a href="social-activities.html">Social Activities</a></li>
+                    <li><a href="our-skills.html">Our Skills</a></li>
+                    <li><a href="team-management.html">Team Management</a></li>
+                    <li><a href="meetings.html">Meetings</a></li>
+                    <li><a href="skill-development.html">Skill Development</a></li>
+                    <li><a href="ai-voice.html">AI Voice</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Page Hero -->
+    <div class="page-hero">
+        <div class="container">
+            <h1>About Us</h1>
+            <p>Learn about our journey, mission, and the impact we've created since 2010</p>
+        </div>
+    </div>
+    
+    <!-- Page Content -->
+    <div class="page-content">
+        <div class="container">
+            <!-- Journey Section -->
+            <div class="journey-section fade-in">
+                <div class="journey-content">
+                    <div class="years-badge">14 Years</div>
+                    <div class="years-text">of Empowerment</div>
+                    <div class="years-period">2010–Present</div>
+                    <p class="journey-description">
+                        From a small initiative to a nationwide movement - discover the journey of Max Green Skill Development Organization transforming lives across Pakistan. What started as a humble effort to provide education in remote Tharparkar has now blossomed into a comprehensive skill development ecosystem reaching thousands across Sindh and beyond.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- About Content -->
+            <div class="about-content fade-in">
+                <div class="about-text">
+                    <h3>Our Humble Beginnings</h3>
+                    <p>Founded in 2010 by Mr. Munsif Lashari, Max Green Skill Development Organisation began with a simple yet powerful vision: to bring quality education and skill development opportunities to the doorsteps of marginalized communities in Tharparkar.</p>
+                    
+                    <p>What started as a single Non-Formal Education (NFE) center in a remote village has now grown into a network of 50+ centers across Sindh, impacting over 25,000 lives through various educational and skill development programs.</p>
+                    
+                    <h3>Our Growth Story</h3>
+                    <p>Over the past 14 years, we have expanded our reach from basic literacy programs to comprehensive skill development initiatives. Our journey includes:</p>
+                    
+                    <ul style="margin-left: 20px; color: #666; line-height: 1.8;">
+                        <li>Establishing 50+ NFE centers across Tharparkar</li>
+                        <li>Training 500+ local teachers and facilitators</li>
+                        <li>Launching vocational training programs in tailoring, computer skills, and mobile repair</li>
+                        <li>Partnering with government bodies like Sindh Education Foundation</li>
+                        <li>Expanding to adult literacy and women empowerment programs</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7N0-h4ZdvzU-JX7D6dfZW9JM2L5nBMyWtlmCzAtD8NZuQr0UnkXO5zYK6MUxbQEUfNNDBs937irULaSrHd0mSCbw0KrAm8b9XiBZ1ybwU256RYXFhUycHln59phdg60yBmf1n7k24BPbvvbdTgH8e-P0IeATlfO7_YWuVH-74eoQneoNoH9x_clmsPOPZ/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.07_2936dfec.jpg" alt="Max Green Journey">
+                </div>
+            </div>
+            
+            <!-- Mission & Vision -->
+            <div class="mission-vision fade-in">
+                <div class="mission-card">
+                    <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                    <p>To provide quality education and skill development opportunities to out-of-school children and adults in marginalized communities, empowering them with knowledge, skills, and confidence to build sustainable livelihoods and contribute positively to their communities.</p>
+                </div>
+                
+                <div class="vision-card">
+                    <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                    <p>To create an educated, skilled, and empowered Pakistan where every individual, regardless of their background, has access to quality education and opportunities for personal and professional growth, breaking the cycle of poverty through knowledge and skills.</p>
+                </div>
+            </div>
+            
+            <!-- Stats Section -->
+            <div class="stats-section fade-in">
+                <div class="section-title">
+                    <h2>Our Impact in Numbers</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">14+</span>
+                        <span class="stat-text">Years of Service</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-text">NFE Centers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">25,000+</span>
+                        <span class="stat-text">Lives Impacted</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-text">Trained Teachers</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Section -->
+            <div class="section-title fade-in">
+                <h2>Our Leadership</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhVdaa04vYZKpg_deOicPs08UOSiU1HYSsiUkXRLIbe9n8GNmqUc1g_z0dEpTfcieIbB8EhDbYCBR1WXEyZDPcDvYW6KrdLT0DcK09QGDD-rGTB9yCcGtTlCrwMTBvoNHJ1JvQeJMHTwgnBGaErJfTuamz4qjUMF8KZXX3l18efxx0ESWY_o6dQUGaFDTkM/s320/571130503_1208327568019235_7128109908555489070_n.jpg" alt="Munsif Lashari">
+                    </div>
+                    <div class="member-info">
+                        <h3>Mr. Munsif Lashari</h3>
+                        <p>Founder & CEO</p>
+                        <p>Visionary leader with 15+ years of experience in community development and education sector.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7N0-h4ZdvzU-JX7D6dfZW9JM2L5nBMyWtlmCzAtD8NZuQr0UnkXO5zYK6MUxbQEUfNNDBs937irULaSrHd0mSCbw0KrAm8b9XiBZ1ybwU256RYXFhUycHln59phdg60yBmf1n7k24BPbvvbdTgH8e-P0IeATlfO7_YWuVH-74eoQneoNoH9x_clmsPOPZ/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.07_2936dfec.jpg" alt="Mukesh Kumar">
+                    </div>
+                    <div class="member-info">
+                        <h3>Mukesh Kumar</h3>
+                        <p>Senior Teacher & Coordinator</p>
+                        <p>Dedicated educator with 8 years of experience in NFE program implementation.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj8pQvmRojU1WjGAB5V63zULvOyzhAKR7OkBAGrF-8sJoKbVZYVR3pX6mfuzYO8Q1U0C4263wRqBwfT6g1rIaX-gAkglOE2lvtdpBZECkcGcWiWUEFytRq6oneBrdOA-n8J1Mok8UCbZudmuL84vYX1JtM1qhJUrNDwZLh9wZNBvxEsBUaB78m8wFaxUj45/s320/571269010_1208325298019462_1730061414130730991_n.jpg" alt="Hamza Khalid">
+                    </div>
+                    <div class="member-info">
+                        <h3>Mr. Hamza Khalid</h3>
+                        <p>Program Manager NFE</p>
+                        <p>Expert in educational program management and community development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <p>Established in 2010, MGSDO is dedicated to empowering communities through education, skill development, and social welfare initiatives across Pakistan.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="team-management.html">Team Management</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Our Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="curriculum.html">Formal Education</a></li>
+                        <li><a href="curriculum.html">Non-Formal Education</a></li>
+                        <li><a href="curriculum.html">Curriculum Development</a></li>
+                        <li><a href="social-activities.html">Social Activities</a></li>
+                        <li><a href="skill-development.html">Skill Development</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Tharparkar, Sindh, Pakistan</p>
+                    <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+                    <p><i class="fas fa-envelope"></i> info@maxgreen.org</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Max Green Skill Development Organisation. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.mobile-menu').classList.toggle('active');
+        });
+        
+        // Fade In Animation on Scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if(elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        window.addEventListener('load', fadeInOnScroll);
+    </script>
+</body>
+</html>

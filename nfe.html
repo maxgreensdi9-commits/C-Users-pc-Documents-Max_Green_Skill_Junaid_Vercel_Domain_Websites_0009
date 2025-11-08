@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Non-Formal Education (NFE) — MGSDO</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #2c7744;
+      --secondary: #4a9c5f;
+      --accent: #16a085;
+      --light: #e8f6f3;
+      --dark: #1e3a28;
+      --rainbow-1: #FF6B6B;
+      --rainbow-2: #FFD166;
+      --rainbow-3: #06D6A0;
+      --rainbow-4: #118AB2;
+      --rainbow-5: #073B4C;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      min-height: 100vh;
+    }
+    
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Header Styles */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--dark);
+      padding: 1rem 0;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .logo-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .logo-img:hover {
+      transform: scale(1.05);
+    }
+    
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-4));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShine 3s ease-in-out infinite alternate;
+    }
+    
+    @keyframes textShine {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+    
+    .tagline {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      background-color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0,0,0,0.1);
+      font-size: 0.9rem;
+    }
+    
+    nav a:hover, nav a.active {
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    
+    .content-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform 0.3s ease;
+    }
+    
+    .content-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .content-card h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .content-card h2 i {
+      color: var(--accent);
+    }
+    
+    .content-card p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    
+    /* Image Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .gallery-item {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      height: 200px;
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(0,0,0,0.2);
+      background: linear-gradient(45deg, var(--rainbow-4), var(--rainbow-3));
+    }
+    
+    /* Links Section */
+    .links-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    
+    .link-card {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    
+    .link-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .link-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: block;
+      margin-top: 0.5rem;
+    }
+    
+    /* Programs Section */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .program-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border-top: 4px solid var(--accent);
+    }
+    
+    .program-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .program-card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    /* Contact Info */
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .contact-item {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .contact-item h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    /* Footer */
+    footer {
+      background: rgba(30, 58, 40, 0.9);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      backdrop-filter: blur(10px);
+    }
+    
+    .footer-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      border: 2px solid white;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.2s; opacity: 0; }
+    .delay-2 { animation-delay: 0.4s; opacity: 0; }
+    .delay-3 { animation-delay: 0.6s; opacity: 0; }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav {
+        margin-top: 1.5rem;
+        justify-content: center;
+      }
+      
+      h1 {
+        font-size: 1.5rem;
+      }
+      
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+    
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .tab {
+      padding: 0.7rem 1.5rem;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .tab.active {
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    /* Rainbow Elements */
+    .rainbow-text {
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% 300%;
+      animation: rainbow 5s ease infinite;
+    }
+    
+    @keyframes rainbow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .rainbow-border {
+      position: relative;
+      border-radius: 15px;
+      padding: 3px;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+      background-size: 300% 300%;
+      animation: rainbow 5s ease infinite;
+    }
+    
+    .rainbow-border > div {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    
+    /* Page Content */
+    .page-content {
+      display: none;
+    }
+    
+    .page-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-bottom: 2rem;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .hero-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      border: 4px solid var(--accent);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-4));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    /* Stats Section */
+    .stats-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .stat-item {
+      flex: 1;
+      min-width: 150px;
+      margin: 1rem;
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--accent);
+      display: block;
+    }
+    
+    .stat-label {
+      font-size: 1rem;
+      color: var(--dark);
+    }
+    
+    /* Testimonials */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      border-left: 4px solid var(--accent);
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    
+    .testimonial-author {
+      font-weight: bold;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo-container">
+        <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="MGSDO Logo" class="logo-img">
+        <div class="logo-text">
+          <h1>Max Green Skill Development Organization</h1>
+          <p class="tagline">Empowering Lives · Building Futures</p>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="#" class="active"><i class="fas fa-book-open"></i> NFE Program</a>
+        <a href="programs.html"><i class="fas fa-graduation-cap"></i> Programs</a>
+        <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero fade-in">
+      <h2>Non-Formal Education (NFE) Program</h2>
+      <p>Providing basic literacy and numeracy skills to out-of-school children and adults in marginalized communities of Sindh.</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-card fade-in">
+      <h2><i class="fas fa-book-open"></i> About the NFE Program</h2>
+      <p>The Non-Formal Education (NFE) Program provides basic literacy and numeracy skills to out-of-school children and adults in marginalized communities of Sindh. Through MGSDO's partnership with the Directorate of Literacy and Non-Formal Education, hundreds of learners have re-entered the mainstream education system.</p>
+      
+      <div class="rainbow-border" style="margin: 2rem 0;">
+        <div>
+          <h3 class="rainbow-text">Our Mission</h3>
+          <p>To eliminate illiteracy and provide educational opportunities to those who have been left behind by the formal education system, empowering them with the basic skills needed for personal development and community participation.</p>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-bullseye"></i> Program Objectives</h3>
+      <div class="programs-grid">
+        <div class="program-card">
+          <h3><i class="fas fa-language"></i> Basic Literacy</h3>
+          <p>Teaching reading, writing, and comprehension skills in local languages to enable functional literacy.</p>
+        </div>
+        <div class="program-card">
+          <h3><i class="fas fa-calculator"></i> Numeracy Skills</h3>
+          <p>Developing basic mathematical skills for everyday calculations and problem-solving.</p>
+        </div>
+        <div class="program-card">
+          <h3><i class="fas fa-life-ring"></i> Life Skills</h3>
+          <p>Equipping learners with essential life skills for personal development and community engagement.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="content-card fade-in delay-1">
+      <h2><i class="fas fa-chart-line"></i> Program Impact</h2>
+      <div class="stats-section">
+        <div class="stat-item">
+          <span class="stat-number">850+</span>
+          <span class="stat-label">Learners Enrolled</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">45</span>
+          <span class="stat-label">NFE Centers</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">72%</span>
+          <span class="stat-label">Success Rate</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">15</span>
+          <span class="stat-label">Districts Covered</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <div class="content-card fade-in delay-2">
+      <h2><i class="fas fa-images"></i> NFE in Action</h2>
+      <p>Our NFE centers provide a welcoming learning environment for students of all ages who missed out on formal education opportunities.</p>
+      
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7N0-h4ZdvzU-JX7D6dfZW9JM2L5nBMyWtlmCzAtD8NZuQr0UnkXO5zYK6MUxbQEUfNNDBs937irULaSrHd0mSCbw0KrAm8b9XiBZ1ybwU256RYXFhUycHln59phdg60yBmf1n7k24BPbvvbdTgH8e-P0IeATlfO7_YWuVH-74eoQneoNoH9x_clmsPOPZ/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.07_2936dfec.jpg" alt="NFE Center Activity">
+        </div>
+        <div class="gallery-item">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgnzJWOMdDyqLGz8Qm_U_nGMp1Ps2YmFnCHbySZtr6-eJsHgBzhsrLIpuPh77OcnuukVkIJqnR7GGWqksie1hUl4HMFa0hEuTl6__Nn4AmCWWN9B8GgB6EPTEziyDcdCpAXNzlCZRCHqMQRUemUqdA5rMdxlDz_8c8rsc0OLkFPNtcVMFNQe5f4VhSk93s0/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.07_eeb08e74.jpg" alt="Student Recognition">
+        </div>
+        <div class="gallery-item">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9brBorN8Nnt-fJ4U0HEL-DYbaT8wXDG17jq2sNgcvUlcKOQfqG3cSE0IzXsOceWoXXbxvpE9KnMJivWJ6xzvkujjekFYm-2O3w1IO9HFPxIpT-VZsedY_9ltdIg61a0UnQWW9xv-aHbEMbLAQmhmmeA6rpCLLyJuz8chRazpAXITg1COwyzB_YHu2DcDK/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.08_4f1752ce.jpg" alt="Learning Activities">
+        </div>
+        <div class="gallery-item">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFrriRJtrumvMGEeGU3iNZnyMPIH_41YNfFXiSjTEku09YYzDM7yVi6pLKsL104fJv9FViPk5D4Jsh6LjQtkYXWUK2UQcEzNoNdnGnyUtVicJ5tkK7eEwqBQnsS5IB2gZD3SgrjvcDbhTLrgvofefxPwtx8I43L9kibj_I8D-mnqiZg_CIyP2CAQuiULZ4/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.08_cbe6db6b.jpg" alt="Education Progress">
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="content-card fade-in delay-3">
+      <h2><i class="fas fa-comments"></i> Success Stories</h2>
+      <div class="testimonials">
+        <div class="testimonial-card">
+          <p class="testimonial-text">"I never had the chance to go to school as a child. Thanks to the NFE program, I can now read and write. This has changed my life completely."</p>
+          <p class="testimonial-author">- Fatima, 35, Tharparkar</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"After completing the NFE program, I was able to join a formal school. Now I'm in 5th grade and dreaming of becoming a teacher."</p>
+          <p class="testimonial-author">- Ali, 12, Umerkot</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"The NFE program helped me learn basic math. Now I can manage my small shop better and support my family."</p>
+          <p class="testimonial-author">- Ramesh, 42, Mirpurkhas</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Partnership Section -->
+    <div class="content-card fade-in">
+      <h2><i class="fas fa-handshake"></i> Our Partnership</h2>
+      <p>MGSDO works in close collaboration with the Directorate of Literacy and Non-Formal Education, Government of Sindh, to implement the NFE program across the province.</p>
+      
+      <div class="rainbow-border" style="margin: 2rem 0;">
+        <div style="text-align: center;">
+          <h3 class="rainbow-text">Official Partner</h3>
+          <p><b>Directorate of Literacy & Non-Formal Education</b></p>
+          <p>Government of Sindh</p>
+          <a href="http://literacy.sindh.gov.pk/" target="_blank" class="btn" style="margin-top: 1rem;">
+            <i class="fas fa-external-link-alt"></i> Visit Official Website
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Get Involved Section -->
+    <div class="content-card fade-in">
+      <h2><i class="fas fa-hands-helping"></i> Get Involved</h2>
+      <p>You can support our NFE program and help us reach more communities in need.</p>
+      
+      <div class="programs-grid">
+        <div class="program-card">
+          <h3><i class="fas fa-user-plus"></i> Volunteer</h3>
+          <p>Join us as a volunteer teacher or community mobilizer to help spread literacy.</p>
+          <button class="btn">Apply Now</button>
+        </div>
+        <div class="program-card">
+          <h3><i class="fas fa-donate"></i> Donate</h3>
+          <p>Support our program by donating educational materials or financial resources.</p>
+          <button class="btn">Donate Now</button>
+        </div>
+        <div class="program-card">
+          <h3><i class="fas fa-bullhorn"></i> Spread the Word</h3>
+          <p>Help us identify communities in need and spread awareness about our program.</p>
+          <button class="btn">Share Information</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="MGSDO Logo" class="footer-logo">
+    </div>
+    <p>Max Green Skill Development Organization</p>
+    <p>Non-Formal Education Program</p>
+    <p>Tharparkar, Sindh, Pakistan</p>
+    <p>Contact: nfe@mgdo.org | +92 300 1234567</p>
+    <p>&copy; 2025 MGSDO NFE Program. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Simple animation for stats counter
+    document.addEventListener('DOMContentLoaded', function() {
+      const statNumbers = document.querySelectorAll('.stat-number');
+      
+      statNumbers.forEach(stat => {
+        const target = parseInt(stat.textContent);
+        let current = 0;
+        const increment = target / 50;
+        
+        const updateNumber = () => {
+          if (current < target) {
+            current += increment;
+            stat.textContent = Math.floor(current) + (stat.textContent.includes('+') ? '+' : 
+                              stat.textContent.includes('%') ? '%' : '');
+            setTimeout(updateNumber, 30);
+          } else {
+            stat.textContent = target + (stat.textContent.includes('+') ? '+' : 
+                              stat.textContent.includes('%') ? '%' : '');
+          }
+        };
+        
+        // Start counter when element is in viewport
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              updateNumber();
+              observer.unobserve(entry.target);
+            }
+          });
+        });
+        
+        observer.observe(stat);
+      });
+      
+      // Button click handlers
+      const buttons = document.querySelectorAll('.btn');
+      buttons.forEach(button => {
+        button.addEventListener('click', function() {
+          if (this.textContent.includes('Apply')) {
+            alert('Thank you for your interest in volunteering! We will contact you soon.');
+          } else if (this.textContent.includes('Donate')) {
+            alert('Redirecting to donation page...');
+          } else if (this.textContent.includes('Share')) {
+            alert('Share our program with your network to help us reach more communities!');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Non-Formal Education (NFE) — MGSDO</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #2c7744;
+      --secondary: #4a9c5f;
+      --accent: #16a085;
+      --light: #e8f6f3;
+      --dark: #1e3a28;
+      --rainbow-1: #FF6B6B;
+      --rainbow-2: #FFD166;
+      --rainbow-3: #06D6A0;
+      --rainbow-4: #118AB2;
+      --rainbow-5: #073B4C;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      min-height: 100vh;
+    }
+    
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Header Styles */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--dark);
+      padding: 1rem 0;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .logo-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .logo-img:hover {
+      transform: scale(1.05);
+    }
+    
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-4));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShine 3s ease-in-out infinite alternate;
+    }
+    
+    @keyframes textShine {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+    
+    .tagline {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      background-color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0,0,0,0.1);
+      font-size: 0.9rem;
+    }
+    
+    nav a:hover, nav a.active {
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    
+    .content-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform 0.3s ease;
+    }
+    
+    .content-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .content-card h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .content-card h2 i {
+      color: var(--accent);
+    }
+    
+    .content-card p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    
+    /* Image Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .gallery-item {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      height: 200px;
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(0,0,0,0.2);
+      background: linear-gradient(45deg, var(--rainbow-4), var(--rainbow-3));
+    }
+    
+    /* Links Section */
+    .links-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    
+    .link-card {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    
+    .link-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .link-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: block;
+      margin-top: 0.5rem;
+    }
+    
+    /* Programs Section */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .program-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border-top: 4px solid var(--accent);
+    }
+    
+    .program-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .program-card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    /* Contact Info */
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .contact-item {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .contact-item h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    /* Footer */
+    footer {
+      background: rgba(30, 58, 40, 0.9);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      backdrop-filter: blur(10px);
+    }
+    
+    .footer-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      border: 2px solid white;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.2s; opacity: 0; }
+    .delay-2 { animation-delay: 0.4s; opacity: 0; }
+    .delay-3 { animation-delay: 0.6s; opacity: 0; }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav {
+        margin-top: 1.5rem;
+        justify-content: center;
+      }
+      
+      h1 {
+        font-size: 1.5rem;
+      }
+      
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+    
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .tab {
+      padding: 0.7rem 1.5rem;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .tab.active {
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    /* Rainbow Elements */
+    .rainbow-text {
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% 300%;
+      animation: rainbow 5s ease infinite;
+    }
+    
+    @keyframes rainbow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .rainbow-border {
+      position: relative;
+      border-radius: 15px;
+      padding: 3px;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+      background-size: 300% 300%;
+      animation: rainbow 5s ease infinite;
+    }
+    
+    .rainbow-border > div {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    
+    /* Page Content */
+    .page-content {
+      display: none;
+    }
+    
+    .page-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-bottom: 2rem;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .hero-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      border: 4px solid var(--accent);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-4));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    /* Stats Section */
+    .stats-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .stat-item {
+      flex: 1;
+      min-width: 150px;
+      margin: 1rem;
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--accent);
+      display: block;
+    }
+    
+    .stat-label {
+      font-size: 1rem;
+      color: var(--dark);
+    }
+    
+    /* Testimonials */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      border-left: 4px solid var(--accent);
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    
+    .testimonial-author {
+      font-weight: bold;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo-container">
+        <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="MGSDO Logo" class="logo-img">
+        <div class="logo-text">
+          <h1>Max Green Skill Development Organization</h1>
+          <p class="tagline">Empowering Lives · Building Futures</p>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="#" class="active"><i class="fas fa-book-open"></i> NFE Program</a>
+        <a href="programs.html"><i class="fas fa-graduation-cap"></i> Programs</a>
+        <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero fade-in">
+      <h2>Non-Formal Education (NFE) Program</h2>
+      <p>Providing basic literacy and numeracy skills to out-of-school children and adults in marginalized communities of Sindh.</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-card fade-in">
+      <h2><i class="fas fa-book-open"></i> About the NFE Program</h2>
+      <p>The Non-Formal Education (NFE) Program provides basic literacy and numeracy skills to out-of-school children and adults in marginalized communities of Sindh. Through MGSDO's partnership with the Directorate of Literacy and Non-Formal Education, hundreds of learners have re-entered the mainstream education system.</p>
+      
+      <div class="rainbow-border" style="margin: 2rem 0;">
+        <div>
+          <h3 class="rainbow-text">Our Mission</h3>
+          <p>To eliminate illiteracy and provide educational opportunities to those who have been left behind by the formal education system, empowering them with the basic skills needed for personal development and community participation.</p>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-bullseye"></i> Program Objectives</h3>
+      <div class="programs-grid">
+        <div class="program-card">
+          <h3><i class="fas fa-language"></i> Basic Literacy</h3>
+          <p>Teaching reading, writing, and comprehension skills in local languages to enable functional literacy.</p>
+        </div>
+        <div class="program-card">
+          <h3><i class="fas fa-calculator"></i> Numeracy Skills</h3>
+          <p>Developing basic mathematical skills for everyday calculations and problem-solving.</p>
+        </div>
+        <div class="program-card">
+          <h3><i class="fas fa-life-ring"></i> Life Skills</h3>
+          <p>Equipping learners with essential life skills for personal development and community engagement.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="content-card fade-in delay-1">
+      <h2><i class="fas fa-chart-line"></i> Program Impact</h2>
+      <div class="stats-section">
+        <div class="stat-item">
+          <span class="stat-number">850+</span>
+          <span class="stat-label">Learners Enrolled</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">45</span>
+          <span class="stat-label">NFE Centers</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">72%</span>
+          <span class="stat-label">Success Rate</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">15</span>
+          <span class="stat-label">Districts Covered</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <div class="content-card fade-in delay-2">
+      <h2><i class="fas fa-images"></i> NFE in Action</h2>
+      <p>Our NFE centers provide a welcoming learning environment for students of all ages who missed out on formal education opportunities.</p>
+      
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7N0-h4ZdvzU-JX7D6dfZW9JM2L5nBMyWtlmCzAtD8NZuQr0UnkXO5zYK6MUxbQEUfNNDBs937irULaSrHd0mSCbw0KrAm8b9XiBZ1ybwU256RYXFhUycHln59phdg60yBmf1n7k24BPbvvbdTgH8e-P0IeATlfO7_YWuVH-74eoQneoNoH9x_clmsPOPZ/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.07_2936dfec.jpg" alt="NFE Center Activity">
+        </div>
+        <div class="gallery-item">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgnzJWOMdDyqLGz8Qm_U_nGMp1Ps2YmFnCHbySZtr6-eJsHgBzhsrLIpuPh77OcnuukVkIJqnR7GGWqksie1hUl4HMFa0hEuTl6__Nn4AmCWWN9B8GgB6EPTEziyDcdCpAXNzlCZRCHqMQRUemUqdA5rMdxlDz_8c8rsc0OLkFPNtcVMFNQe5f4VhSk93s0/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.07_eeb08e74.jpg" alt="Student Recognition">
+        </div>
+        <div class="gallery-item">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9brBorN8Nnt-fJ4U0HEL-DYbaT8wXDG17jq2sNgcvUlcKOQfqG3cSE0IzXsOceWoXXbxvpE9KnMJivWJ6xzvkujjekFYm-2O3w1IO9HFPxIpT-VZsedY_9ltdIg61a0UnQWW9xv-aHbEMbLAQmhmmeA6rpCLLyJuz8chRazpAXITg1COwyzB_YHu2DcDK/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.08_4f1752ce.jpg" alt="Learning Activities">
+        </div>
+        <div class="gallery-item">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFrriRJtrumvMGEeGU3iNZnyMPIH_41YNfFXiSjTEku09YYzDM7yVi6pLKsL104fJv9FViPk5D4Jsh6LjQtkYXWUK2UQcEzNoNdnGnyUtVicJ5tkK7eEwqBQnsS5IB2gZD3SgrjvcDbhTLrgvofefxPwtx8I43L9kibj_I8D-mnqiZg_CIyP2CAQuiULZ4/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.08_cbe6db6b.jpg" alt="Education Progress">
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="content-card fade-in delay-3">
+      <h2><i class="fas fa-comments"></i> Success Stories</h2>
+      <div class="testimonials">
+        <div class="testimonial-card">
+          <p class="testimonial-text">"I never had the chance to go to school as a child. Thanks to the NFE program, I can now read and write. This has changed my life completely."</p>
+          <p class="testimonial-author">- Fatima, 35, Tharparkar</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"After completing the NFE program, I was able to join a formal school. Now I'm in 5th grade and dreaming of becoming a teacher."</p>
+          <p class="testimonial-author">- Ali, 12, Umerkot</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"The NFE program helped me learn basic math. Now I can manage my small shop better and support my family."</p>
+          <p class="testimonial-author">- Ramesh, 42, Mirpurkhas</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Partnership Section -->
+    <div class="content-card fade-in">
+      <h2><i class="fas fa-handshake"></i> Our Partnership</h2>
+      <p>MGSDO works in close collaboration with the Directorate of Literacy and Non-Formal Education, Government of Sindh, to implement the NFE program across the province.</p>
+      
+      <div class="rainbow-border" style="margin: 2rem 0;">
+        <div style="text-align: center;">
+          <h3 class="rainbow-text">Official Partner</h3>
+          <p><b>Directorate of Literacy & Non-Formal Education</b></p>
+          <p>Government of Sindh</p>
+          <a href="http://literacy.sindh.gov.pk/" target="_blank" class="btn" style="margin-top: 1rem;">
+            <i class="fas fa-external-link-alt"></i> Visit Official Website
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Get Involved Section -->
+    <div class="content-card fade-in">
+      <h2><i class="fas fa-hands-helping"></i> Get Involved</h2>
+      <p>You can support our NFE program and help us reach more communities in need.</p>
+      
+      <div class="programs-grid">
+        <div class="program-card">
+          <h3><i class="fas fa-user-plus"></i> Volunteer</h3>
+          <p>Join us as a volunteer teacher or community mobilizer to help spread literacy.</p>
+          <button class="btn">Apply Now</button>
+        </div>
+        <div class="program-card">
+          <h3><i class="fas fa-donate"></i> Donate</h3>
+          <p>Support our program by donating educational materials or financial resources.</p>
+          <button class="btn">Donate Now</button>
+        </div>
+        <div class="program-card">
+          <h3><i class="fas fa-bullhorn"></i> Spread the Word</h3>
+          <p>Help us identify communities in need and spread awareness about our program.</p>
+          <button class="btn">Share Information</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="MGSDO Logo" class="footer-logo">
+    </div>
+    <p>Max Green Skill Development Organization</p>
+    <p>Non-Formal Education Program</p>
+    <p>Tharparkar, Sindh, Pakistan</p>
+    <p>Contact: nfe@mgdo.org | +92 300 1234567</p>
+    <p>&copy; 2025 MGSDO NFE Program. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Simple animation for stats counter
+    document.addEventListener('DOMContentLoaded', function() {
+      const statNumbers = document.querySelectorAll('.stat-number');
+      
+      statNumbers.forEach(stat => {
+        const target = parseInt(stat.textContent);
+        let current = 0;
+        const increment = target / 50;
+        
+        const updateNumber = () => {
+          if (current < target) {
+            current += increment;
+            stat.textContent = Math.floor(current) + (stat.textContent.includes('+') ? '+' : 
+                              stat.textContent.includes('%') ? '%' : '');
+            setTimeout(updateNumber, 30);
+          } else {
+            stat.textContent = target + (stat.textContent.includes('+') ? '+' : 
+                              stat.textContent.includes('%') ? '%' : '');
+          }
+        };
+        
+        // Start counter when element is in viewport
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              updateNumber();
+              observer.unobserve(entry.target);
+            }
+          });
+        });
+        
+        observer.observe(stat);
+      });
+      
+      // Button click handlers
+      const buttons = document.querySelectorAll('.btn');
+      buttons.forEach(button => {
+        button.addEventListener('click', function() {
+          if (this.textContent.includes('Apply')) {
+            alert('Thank you for your interest in volunteering! We will contact you soon.');
+          } else if (this.textContent.includes('Donate')) {
+            alert('Redirecting to donation page...');
+          } else if (this.textContent.includes('Share')) {
+            alert('Share our program with your network to help us reach more communities!');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>ss

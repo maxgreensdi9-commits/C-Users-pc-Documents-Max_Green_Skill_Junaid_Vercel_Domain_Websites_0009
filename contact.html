@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us – Max Green Skill Development Organization</title>
+  <style>
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+    
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, #16a085, #1abc9c);
+      color: white;
+      padding: 1.5rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .logo {
+      width: 60px;
+      height: 60px;
+      background-color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #16a085;
+    }
+    
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    nav {
+      margin-top: 1rem;
+      width: 100%;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-right: 1.5rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 0.5rem 0;
+      position: relative;
+    }
+    
+    nav a:hover {
+      color: #d1f2eb;
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #d1f2eb;
+      transition: width 0.3s ease;
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    nav a.active {
+      color: #d1f2eb;
+      font-weight: 600;
+    }
+    
+    nav a.active::after {
+      width: 100%;
+    }
+    
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 5rem 2rem;
+      margin-bottom: 3rem;
+    }
+    
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+    
+    /* Contact Section */
+    .contact {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding: 0 2rem;
+    }
+    
+    .contact h2 {
+      color: #16a085;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      border-bottom: 2px solid #d1f2eb;
+      padding-bottom: 0.5rem;
+    }
+    
+    .contact h3 {
+      color: #16a085;
+      margin: 1.5rem 0 1rem;
+    }
+    
+    .contact p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    
+    .contact-highlight {
+      background-color: #e8f6f3;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+      border-left: 4px solid #16a085;
+    }
+    
+    .btn {
+      display: inline-block;
+      background-color: #16a085;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    
+    .btn:hover {
+      background-color: #138d75;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    /* Contact Methods */
+    .contact-methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .contact-card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+      border-top: 4px solid #16a085;
+      text-align: center;
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    
+    .contact-card h3 {
+      color: #16a085;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .contact-icon {
+      width: 24px;
+      height: 24px;
+      background-color: #d1f2eb;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #16a085;
+      font-size: 0.8rem;
+    }
+    
+    /* Contact Form */
+    .contact-form {
+      background-color: white;
+      border-radius: 8px;
+      padding: 2rem;
+      margin: 3rem 0;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #16a085;
+    }
+    
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #16a085;
+      box-shadow: 0 0 0 2px rgba(22, 160, 133, 0.2);
+    }
+    
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    /* Organization Info Section */
+    .org-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .info-card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      border-top: 4px solid #16a085;
+    }
+    
+    .info-card h3 {
+      color: #16a085;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .info-icon {
+      width: 24px;
+      height: 24px;
+      background-color: #d1f2eb;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #16a085;
+      font-size: 0.8rem;
+    }
+    
+    /* Social Links */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: #16a085;
+      color: white;
+      border-radius: 50%;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .social-link:hover {
+      background-color: #138d75;
+      transform: translateY(-3px);
+    }
+    
+    /* Quick Links */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .quick-link {
+      background-color: #e8f6f3;
+      padding: 0.8rem;
+      border-radius: 4px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .quick-link:hover {
+      background-color: #d1f2eb;
+      transform: translateY(-2px);
+    }
+    
+    .quick-link a {
+      color: #16a085;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    
+    /* Certification Badges */
+    .certifications {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .cert-badge {
+      background-color: white;
+      padding: 1rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      text-align: center;
+      border: 1px solid #d1f2eb;
+    }
+    
+    .cert-badge span {
+      font-weight: 600;
+      color: #16a085;
+    }
+    
+    /* Footer */
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav {
+        margin-top: 1.5rem;
+      }
+      
+      nav a {
+        display: block;
+        margin: 0.5rem 0;
+      }
+      
+      .hero h2 {
+        font-size: 2rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo-container">
+        <div class="logo">MGSDO</div>
+        <div>
+          <h1>Contact Us</h1>
+          <p>Max Green Skill Development Organization</p>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="nfe.html">NFE</a>
+        <a href="sef.html">SEF</a>
+        <a href="navttc.html">NAVTTC</a>
+        <a href="bbshrrdb.html">BBSHRRDB</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>Get in Touch With Us</h2>
+    <p>We're here to answer your questions and help you get started with our programs</p>
+    <a class="btn" href="#contact-form">Send a Message</a>
+  </section>
+
+  <section class="contact">
+    <h2>Contact Information</h2>
+    <p>For new website creation, program inquiries, or collaboration opportunities, please contact our dedicated support team.</p>
+    
+    <div class="contact-highlight">
+      <p>Our team is available to assist you with program enrollment, partnership opportunities, and any questions about MGSDO's initiatives across Sindh.</p>
+    </div>
+    
+    <h2>Primary Contact</h2>
+    <div class="contact-methods">
+      <div class="contact-card">
+        <h3><span class="contact-icon">👤</span> Junaid Ul Haque Sheikh</h3>
+        <p><b>Position:</b> Program Coordinator & Web Development</p>
+        <p><b>Phone:</b> +92 335 9033554</p>
+        <p><b>Alternate:</b> +92 334 3046525</p>
+        <p><b>Availability:</b> Email / WhatsApp Support Available</p>
+        <a class="btn" href="tel:+923359033554">Call Now</a>
+      </div>
+      
+      <div class="contact-card">
+        <h3><span class="contact-icon">🏢</span> Organization Details</h3>
+        <p><b>Name:</b> Max Green Skill Development Organization</p>
+        <p><b>Focus:</b> Education & Skill Development in Sindh</p>
+        <p><b>Programs:</b> NFE, SEF, NAVTTC, BBSHRRDB</p>
+        <p><b>Service Area:</b> Throughout Sindh Province</p>
+        <a class="btn" href="mailto:info@maxgreenskills.org">Email Us</a>
+      </div>
+      
+      <div class="contact-card">
+        <h3><span class="contact-icon">💬</span> Quick Connect</h3>
+        <p><b>WhatsApp:</b> +92 335 9033554</p>
+        <p><b>Response Time:</b> Within 24 hours</p>
+        <p><b>Languages:</b> Urdu, English, Sindhi</p>
+        <p><b>Hours:</b> 9:00 AM - 5:00 PM PKT</p>
+        <a class="btn" href="https://wa.me/923359033554">WhatsApp Now</a>
+      </div>
+    </div>
+    
+    <div class="org-info">
+      <div class="info-card">
+        <h3><span class="info-icon">🌿</span> About MGSDO</h3>
+        <p>Established in 2010, MGSDO is dedicated to empowering communities through education, skill development, and social welfare initiatives across Pakistan.</p>
+        
+        <h4>Social Links:</h4>
+        <div class="social-links">
+          <a href="#" class="social-link">f</a>
+          <a href="#" class="social-link">t</a>
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">ig</a>
+          <a href="#" class="social-link">yt</a>
+        </div>
+      </div>
+      
+      <div class="info-card">
+        <h3><span class="info-icon">📍</span> Address</h3>
+        <p>Shaheed Makhdoom Bilawal Society<br>
+        Near Sachal Goth & Safoora Chowrangi<br>
+        Ghazi Goth, Karachi, 75300<br>
+        Sindh, Pakistan</p>
+        
+        <h3><span class="info-icon">☎️</span> Phone</h3>
+        <p><b>Sir Munsif Lashari</b><br>
+        +92 333 3900728<br>
+        +92 370 3926106</p>
+        
+        <h3><span class="info-icon">📧</span> Email</h3>
+        <p>maxgreensdi9@gmail.com<br>
+        info@maxgreenskills.org</p>
+        
+        <h3><span class="info-icon">🕒</span> Office Hours</h3>
+        <p>Monday – Saturday<br>
+        8:00 AM – 2:00 PM</p>
+      </div>
+      
+      <div class="info-card">
+        <h3><span class="info-icon">🔗</span> Quick Links</h3>
+        <div class="quick-links">
+          <div class="quick-link"><a href="#">About Us</a></div>
+          <div class="quick-link"><a href="#">Education Programs</a></div>
+          <div class="quick-link"><a href="#">Skill Development</a></div>
+          <div class="quick-link"><a href="#">Our Team</a></div>
+          <div class="quick-link"><a href="#">Events</a></div>
+          <div class="quick-link"><a href="#">Contact Us</a></div>
+        </div>
+        
+        <h3><span class="info-icon">📚</span> Our Programs</h3>
+        <ul style="margin-left: 1.5rem;">
+          <li>Formal Education</li>
+          <li>Non-Formal Education</li>
+          <li>Curriculum</li>
+          <li>Social Activities</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="info-card">
+      <h3><span class="info-icon">✅</span> Registered & Certified With</h3>
+      <div class="certifications">
+        <div class="cert-badge"><span>STEVTA</span><br>2015</div>
+        <div class="cert-badge"><span>Trade Testing Board</span><br>2015</div>
+        <div class="cert-badge"><span>ACCP</span><br>2019</div>
+        <div class="cert-badge"><span>FBR</span><br>2015</div>
+        <div class="cert-badge"><span>SRB</span><br>2024</div>
+      </div>
+    </div>
+    
+    <div class="contact-form" id="contact-form">
+      <h2>Send Us a Message</h2>
+      <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+      
+      <form id="messageForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email">
+        </div>
+        
+        <div class="form-group">
+          <label for="program">Program of Interest</label>
+          <select id="program" name="program">
+            <option value="">Select a program</option>
+            <option value="nfe">Non-Formal Education (NFE)</option>
+            <option value="sef">Sindh Education Foundation (SEF)</option>
+            <option value="navttc">NAVTTC Vocational Training</option>
+            <option value="bbshrrdb">BBSHRRDB Technical Training</option>
+            <option value="website">Website Development</option>
+            <option value="partnership">Partnership Opportunity</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 MGSDO | All Rights Reserved</p>
+    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Empowering Communities Through Education & Skills Development</p>
+  </footer>
+
+  <script>
+    document.getElementById('messageForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const program = document.getElementById('program').value;
+      
+      // Create WhatsApp message
+      let message = `Hello, my name is ${name}. I'm interested in the ${program} program. My phone number is ${phone}.`;
+      
+      // Encode message for URL
+      const encodedMessage = encodeURIComponent(message);
+      
+      // Create WhatsApp URL
+      const whatsappURL = `https://wa.me/923359033554?text=${encodedMessage}`;
+      
+      // Open WhatsApp
+      window.open(whatsappURL, '_blank');
+      
+      // Reset form
+      document.getElementById('messageForm').reset();
+      
+      // Show confirmation (you could replace this with a more elegant notification)
+      alert('Thank you for your message! You will be redirected to WhatsApp to complete your inquiry.');
+    });
+  </script>
+</body>
+</html>

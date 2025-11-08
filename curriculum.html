@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <title>Curriculum - Max Green Skill Development Organisation</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1a5d1a, #2e8b57);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo span {
+            color: #ffcc00;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            display: block;
+        }
+        
+        nav ul li a:hover {
+            color: #ffcc00;
+        }
+        
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            z-index: 1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid #f1f1f1;
+        }
+        
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+            color: #1a5d1a;
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 93, 26, 0.8), rgba(46, 139, 87, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 8rem 0 5rem;
+            margin-top: 60px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ffcc00;
+            color: #1a5d1a;
+            padding: 0.8rem 1.8rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #e6b800;
+        }
+        
+        /* Sections Common Styles */
+        .section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: #1a5d1a;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Curriculum Overview */
+        .curriculum-overview {
+            background: white;
+        }
+        
+        .overview-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .overview-text h3 {
+            font-size: 1.8rem;
+            color: #1a5d1a;
+            margin-bottom: 1.5rem;
+        }
+        
+        .overview-text p {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+        
+        .overview-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Programs Section */
+        .programs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .program-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .program-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .program-content {
+            padding: 1.5rem;
+        }
+        
+        .program-category {
+            display: inline-block;
+            background: #2e8b57;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .program-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #1a5d1a;
+        }
+        
+        .program-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .program-details {
+            margin-bottom: 1.5rem;
+        }
+        
+        .program-details ul {
+            list-style-type: none;
+        }
+        
+        .program-details li {
+            padding: 0.3rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .program-details li:before {
+            content: "✓";
+            color: #2e8b57;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        /* Learning Paths */
+        .learning-paths {
+            background: #f8f9fa;
+        }
+        
+        .paths-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .path-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .path-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .path-icon {
+            font-size: 3rem;
+            color: #2e8b57;
+            margin-bottom: 1rem;
+        }
+        
+        .path-title {
+            font-size: 1.3rem;
+            color: #1a5d1a;
+            margin-bottom: 1rem;
+        }
+        
+        .path-duration {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        
+        /* Curriculum Structure */
+        .curriculum-structure {
+            background: white;
+        }
+        
+        .structure-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn.active {
+            color: #1a5d1a;
+            border-bottom: 3px solid #2e8b57;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .module-list {
+            list-style-type: none;
+        }
+        
+        .module-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #2e8b57;
+        }
+        
+        .module-title {
+            font-size: 1.2rem;
+            color: #1a5d1a;
+            margin-bottom: 0.5rem;
+        }
+        
+        .module-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .module-duration {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        /* Success Stories */
+        .success-stories {
+            background: #f8f9fa;
+        }
+        
+        .stories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .story-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .story-quote {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .story-quote:before {
+            content: """;
+            font-size: 3rem;
+            color: #e0e0e0;
+            position: absolute;
+            top: -1rem;
+            left: -0.5rem;
+        }
+        
+        .story-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            margin-right: 1rem;
+        }
+        
+        .author-info h4 {
+            color: #1a5d1a;
+            margin-bottom: 0.2rem;
+        }
+        
+        .author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #1a5d1a, #2e8b57);
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn-light {
+            display: inline-block;
+            background: white;
+            color: #1a5d1a;
+            padding: 0.8rem 1.8rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .btn-light:hover {
+            background: #f0f0f0;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0d3b0d;
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #ffcc00;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #ffcc00;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #2e8b57;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero {
+                padding: 7rem 0 3rem;
+                margin-top: 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .overview-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .structure-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <!-- Placeholder for logo image -->
+                    <div style="width: 50px; height: 50px; background: #ffcc00; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 10px; color: #1a5d1a; font-weight: bold;">MG</div>
+                    Max Green<span> Skills</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li class="dropdown">
+                            <a href="curriculum.html" style="color: #ffcc00;">Curriculum</a>
+                            <div class="dropdown-content">
+                                <a href="skill-development.html">Skill Development</a>
+                                <a href="education.html">Education</a>
+                                <a href="social-activities.html">Social Activities</a>
+                            </div>
+                        </li>
+                        <li><a href="team.html">Team Management</a></li>
+                        <li><a href="get-involved.html">Get Involved</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Our Comprehensive Curriculum</h1>
+            <p>Designed to empower individuals with practical skills, quality education, and social awareness for sustainable development</p>
+            <a href="#programs" class="btn">Explore Our Programs</a>
+        </div>
+    </section>
+
+    <!-- Curriculum Overview -->
+    <section class="section curriculum-overview">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Educational Approach</h2>
+                <p>Blending traditional knowledge with modern skills for holistic development</p>
+            </div>
+            <div class="overview-content">
+                <div class="overview-text">
+                    <h3>Transformative Learning Experiences</h3>
+                    <p>At Max Green Skill Development Organisation, we believe in creating curriculum that not only imparts knowledge but also transforms lives. Our programs are carefully designed to address the unique needs of our communities while preparing individuals for the challenges of the modern world.</p>
+                    <p>We focus on three core pillars: Skill Development for economic empowerment, Quality Education for intellectual growth, and Social Activities for community building and civic engagement.</p>
+                    <p>Our curriculum is developed in collaboration with industry experts, educators, and community leaders to ensure relevance and effectiveness.</p>
+                    <a href="#structure" class="btn">View Curriculum Structure</a>
+                </div>
+                <div class="overview-image">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Curriculum Overview">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="section" id="programs" style="background: #f8f9fa;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Program Categories</h2>
+                <p>Comprehensive programs designed for different age groups and skill levels</p>
+            </div>
+            <div class="programs-container">
+                <!-- Program 1 -->
+                <div class="program-card">
+                    <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="program-content">
+                        <span class="program-category">Skill Development</span>
+                        <h3 class="program-title">Vocational Training Program</h3>
+                        <p class="program-description">Practical skill development courses designed to enhance employability and entrepreneurship opportunities.</p>
+                        <div class="program-details">
+                            <ul>
+                                <li>Basic Computer Skills</li>
+                                <li>Tailoring & Fashion Design</li>
+                                <li>Electrical & Plumbing Works</li>
+                                <li>Mobile Phone Repair</li>
+                                <li>Beautician & Hair Styling</li>
+                            </ul>
+                        </div>
+                        <a href="skill-development.html" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Program 2 -->
+                <div class="program-card">
+                    <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="program-content">
+                        <span class="program-category">Education</span>
+                        <h3 class="program-title">Formal & Non-Formal Education</h3>
+                        <p class="program-description">Comprehensive educational programs for children, youth, and adults focusing on literacy and numeracy.</p>
+                        <div class="program-details">
+                            <ul>
+                                <li>Early Childhood Education</li>
+                                <li>Primary & Secondary Education</li>
+                                <li>Adult Literacy Programs</li>
+                                <li>Digital Literacy</li>
+                                <li>Financial Literacy</li>
+                            </ul>
+                        </div>
+                        <a href="education.html" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Program 3 -->
+                <div class="program-card">
+                    <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="program-content">
+                        <span class="program-category">Social Activities</span>
+                        <h3 class="program-title">Community Engagement & Development</h3>
+                        <p class="program-description">Programs focused on building strong communities through social awareness and civic participation.</p>
+                        <div class="program-details">
+                            <ul>
+                                <li>Health & Hygiene Awareness</li>
+                                <li>Environmental Sustainability</li>
+                                <li>Women Empowerment</li>
+                                <li>Youth Leadership</li>
+                                <li>Community Service Projects</li>
+                            </ul>
+                        </div>
+                        <a href="social-activities.html" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Paths -->
+    <section class="section learning-paths">
+        <div class="container">
+            <div class="section-title">
+                <h2>Learning Pathways</h2>
+                <p>Structured progression paths for continuous skill development</p>
+            </div>
+            <div class="paths-container">
+                <div class="path-card">
+                    <div class="path-icon">🔰</div>
+                    <h3 class="path-title">Beginner Level</h3>
+                    <p class="path-duration">3-6 Months</p>
+                    <p>Foundation courses for basic skill development and literacy</p>
+                </div>
+                
+                <div class="path-card">
+                    <div class="path-icon">⭐</div>
+                    <h3 class="path-title">Intermediate Level</h3>
+                    <p class="path-duration">6-12 Months</p>
+                    <p>Advanced skill training and specialized knowledge development</p>
+                </div>
+                
+                <div class="path-card">
+                    <div class="path-icon">🏆</div>
+                    <h3 class="path-title">Advanced Level</h3>
+                    <p class="path-duration">12-24 Months</p>
+                    <p>Mastery programs and professional certification courses</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Structure -->
+    <section class="section curriculum-structure" id="structure">
+        <div class="container">
+            <div class="section-title">
+                <h2>Curriculum Structure</h2>
+                <p>Detailed breakdown of our educational modules and learning outcomes</p>
+            </div>
+            
+            <div class="structure-tabs">
+                <button class="tab-btn active" data-tab="skill">Skill Development</button>
+                <button class="tab-btn" data-tab="education">Education</button>
+                <button class="tab-btn" data-tab="social">Social Activities</button>
+            </div>
+            
+            <div class="tab-content active" id="skill-tab">
+                <h3 style="text-align: center; color: #1a5d1a; margin-bottom: 2rem;">Skill Development Modules</h3>
+                <ul class="module-list">
+                    <li class="module-item">
+                        <h4 class="module-title">Digital Literacy Fundamentals</h4>
+                        <p class="module-description">Basic computer operation, internet usage, email communication, and essential software applications.</p>
+                        <p class="module-duration">Duration: 3 months | Level: Beginner</p>
+                    </li>
+                    <li class="module-item">
+                        <h4 class="module-title">Vocational Trade Skills</h4>
+                        <p class="module-description">Hands-on training in selected trades with focus on practical application and market-relevant skills.</p>
+                        <p class="module-duration">Duration: 6 months | Level: Intermediate</p>
+                    </li>
+                    <li class="module-item">
+                        <h4 class="module-title">Entrepreneurship & Business Management</h4>
+                        <p class="module-description">Business planning, financial management, marketing strategies, and customer relationship management.</p>
+                        <p class="module-duration">Duration: 4 months | Level: Advanced</p>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="tab-content" id="education-tab">
+                <h3 style="text-align: center; color: #1a5d1a; margin-bottom: 2rem;">Education Modules</h3>
+                <ul class="module-list">
+                    <li class="module-item">
+                        <h4 class="module-title">Basic Literacy & Numeracy</h4>
+                        <p class="module-description">Foundational reading, writing, and mathematics skills for children and adults with limited formal education.</p>
+                        <p class="module-duration">Duration: 9 months | Level: Beginner</p>
+                    </li>
+                    <li class="module-item">
+                        <h4 class="module-title">Primary Education Support</h4>
+                        <p class="module-description">Supplementary education program aligned with formal school curriculum for enhanced learning outcomes.</p>
+                        <p class="module-duration">Duration: 10 months | Level: Intermediate</p>
+                    </li>
+                    <li class="module-item">
+                        <h4 class="module-title">Life Skills Education</h4>
+                        <p class="module-description">Critical thinking, problem-solving, communication, and decision-making skills for personal development.</p>
+                        <p class="module-duration">Duration: 6 months | Level: All Levels</p>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="tab-content" id="social-tab">
+                <h3 style="text-align: center; color: #1a5d1a; margin-bottom: 2rem;">Social Activities Modules</h3>
+                <ul class="module-list">
+                    <li class="module-item">
+                        <h4 class="module-title">Community Health & Hygiene</h4>
+                        <p class="module-description">Awareness programs on preventive healthcare, sanitation, nutrition, and maternal & child health.</p>
+                        <p class="module-duration">Duration: 2 months | Level: All Levels</p>
+                    </li>
+                    <li class="module-item">
+                        <h4 class="module-title">Environmental Stewardship</h4>
+                        <p class="module-description">Training on sustainable practices, waste management, water conservation, and community gardening.</p>
+                        <p class="module-duration">Duration: 3 months | Level: Intermediate</p>
+                    </li>
+                    <li class="module-item">
+                        <h4 class="module-title">Civic Engagement & Leadership</h4>
+                        <p class="module-description">Developing community leadership, understanding civic rights and responsibilities, and participatory governance.</p>
+                        <p class="module-duration">Duration: 4 months | Level: Advanced</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="section success-stories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Success Stories</h2>
+                <p>Hear from our participants about their transformative experiences</p>
+            </div>
+            <div class="stories-container">
+                <div class="story-card">
+                    <div class="story-quote">
+                        "The vocational training program changed my life. I went from being unemployed to starting my own tailoring business. Now I can support my family and even employ two other women from my community."
+                    </div>
+                    <div class="story-author">
+                        <div class="author-image" style="background-image: url('https://images.unsplash.com/photo-1494790108755-2616c113a1d1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="author-info">
+                            <h4>Ayesha Bibi</h4>
+                            <p>Tailoring Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-quote">
+                        "I never had the opportunity to go to school as a child. The adult literacy program at Max Green gave me a second chance. Now I can read, write, and help my children with their studies."
+                    </div>
+                    <div class="story-author">
+                        <div class="author-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="author-info">
+                            <h4>Mohammad Aslam</h4>
+                            <p>Adult Literacy Program Graduate</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-quote">
+                        "The digital skills training opened up new career opportunities for me. I now work as a data entry operator and earn a stable income. The practical approach of the curriculum made all the difference."
+                    </div>
+                    <div class="story-author">
+                        <div class="author-image" style="background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="author-info">
+                            <h4>Kamran Ahmed</h4>
+                            <p>Data Entry Operator</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Start Your Learning Journey?</h2>
+            <p>Join our programs and become part of a community dedicated to growth, empowerment, and positive change.</p>
+            <a href="get-involved.html" class="btn-light">Enroll Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Max Green Skills</h3>
+                    <p>Dedicated professionals committed to transforming lives through education and empowerment.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Programs</h3>
+                    <ul>
+                        <li><a href="skill-development.html">Skill Development</a></li>
+                        <li><a href="education.html">Education</a></li>
+                        <li><a href="social-activities.html">Social Activities</a></li>
+                        <li><a href="get-involved.html">Get Involved</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Max Green Skill Development Organisation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons and contents
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    btn.classList.add('active');
+                    
+                    // Show corresponding content
+                    const tabId = btn.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

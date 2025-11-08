@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sindh Education Foundation (SEF) — MGSDO</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #2c7744;
+      --secondary: #4a9c5f;
+      --accent: #16a085;
+      --light: #e8f6f3;
+      --dark: #1e3a28;
+      --rainbow-1: #FF6B6B;
+      --rainbow-2: #FFD166;
+      --rainbow-3: #06D6A0;
+      --rainbow-4: #118AB2;
+      --rainbow-5: #073B4C;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      min-height: 100vh;
+    }
+    
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Header Styles */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--dark);
+      padding: 1rem 0;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .logo-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .logo-img:hover {
+      transform: scale(1.05);
+    }
+    
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-4));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShine 3s ease-in-out infinite alternate;
+    }
+    
+    @keyframes textShine {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+    
+    .tagline {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      background-color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0,0,0,0.1);
+      font-size: 0.9rem;
+    }
+    
+    nav a:hover, nav a.active {
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    
+    .content-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform 0.3s ease;
+    }
+    
+    .content-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .content-card h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .content-card h2 i {
+      color: var(--accent);
+    }
+    
+    .content-card p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    
+    /* Image Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .gallery-item {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      height: 200px;
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(0,0,0,0.2);
+      background: linear-gradient(45deg, var(--rainbow-4), var(--rainbow-3));
+    }
+    
+    /* Links Section */
+    .links-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    
+    .link-card {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    
+    .link-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .link-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: block;
+      margin-top: 0.5rem;
+    }
+    
+    /* Programs Section */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .program-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border-top: 4px solid var(--accent);
+    }
+    
+    .program-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .program-card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    /* Contact Info */
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .contact-item {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .contact-item h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    /* Footer */
+    footer {
+      background: rgba(30, 58, 40, 0.9);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      backdrop-filter: blur(10px);
+    }
+    
+    .footer-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      border: 2px solid white;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.2s; opacity: 0; }
+    .delay-2 { animation-delay: 0.4s; opacity: 0; }
+    .delay-3 { animation-delay: 0.6s; opacity: 0; }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav {
+        margin-top: 1.5rem;
+        justify-content: center;
+      }
+      
+      h1 {
+        font-size: 1.5rem;
+      }
+      
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+    
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .tab {
+      padding: 0.7rem 1.5rem;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .tab.active {
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    /* Rainbow Elements */
+    .rainbow-text {
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% 300%;
+      animation: rainbow 5s ease infinite;
+    }
+    
+    @keyframes rainbow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .rainbow-border {
+      position: relative;
+      border-radius: 15px;
+      padding: 3px;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+      background-size: 300% 300%;
+      animation: rainbow 5s ease infinite;
+    }
+    
+    .rainbow-border > div {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    
+    /* Page Content */
+    .page-content {
+      display: none;
+    }
+    
+    .page-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-bottom: 2rem;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .hero-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      border: 4px solid var(--accent);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-4));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    /* Stats Section */
+    .stats-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .stat-item {
+      flex: 1;
+      min-width: 150px;
+      margin: 1rem;
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--accent);
+      display: block;
+    }
+    
+    .stat-label {
+      font-size: 1rem;
+      color: var(--dark);
+    }
+    
+    /* Testimonials */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      border-left: 4px solid var(--accent);
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    
+    .testimonial-author {
+      font-weight: bold;
+      color: var(--primary);
+    }
+    
+    /* Partnership Logos */
+    .partnership-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    
+    .partner-logo {
+      max-width: 200px;
+      height: auto;
+      filter: grayscale(0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .partner-logo:hover {
+      filter: grayscale(0);
+      transform: scale(1.05);
+    }
+    
+    /* Timeline */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 2rem auto;
+    }
+    
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background-color: var(--accent);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+    }
+    
+    .timeline-item {
+      padding: 10px 40px;
+      position: relative;
+      width: 50%;
+      box-sizing: border-box;
+    }
+    
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: white;
+      border: 4px solid var(--accent);
+      border-radius: 50%;
+      top: 15px;
+      right: -10px;
+      z-index: 1;
+    }
+    
+    .left {
+      left: 0;
+    }
+    
+    .right {
+      left: 50%;
+    }
+    
+    .right::after {
+      left: -10px;
+    }
+    
+    .timeline-content {
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    @media (max-width: 768px) {
+      .timeline::after {
+        left: 31px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+      
+      .timeline-item::after {
+        left: 21px;
+      }
+      
+      .right {
+        left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo-container">
+        <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="MGSDO Logo" class="logo-img">
+        <div class="logo-text">
+          <h1>Max Green Skill Development Organization</h1>
+          <p class="tagline">Empowering Lives · Building Futures</p>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="nfe.html"><i class="fas fa-book-open"></i> NFE Program</a>
+        <a href="#" class="active"><i class="fas fa-handshake"></i> SEF Collaboration</a>
+        <a href="programs.html"><i class="fas fa-graduation-cap"></i> Programs</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero fade-in">
+      <h2>SEF Collaboration</h2>
+      <p>MGSDO partners with Sindh Education Foundation to implement transformative education programs for underserved communities in Karachi and Tharparkar.</p>
+    </div>
+
+    <!-- Partnership Logos -->
+    <div class="content-card fade-in">
+      <div class="partnership-logos">
+        <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="MGSDO Logo" class="partner-logo">
+        <i class="fas fa-plus fa-2x" style="color: var(--accent);"></i>
+        <img src="https://www.sef.org.pk/wp-content/uploads/2021/09/SEF-Logo.png" alt="SEF Logo" class="partner-logo">
+      </div>
+    </div>
+
+    <!-- About Collaboration -->
+    <div class="content-card fade-in">
+      <h2><i class="fas fa-handshake"></i> About Our Collaboration</h2>
+      <p>MGSDO collaborates with the Sindh Education Foundation to implement the Adolescent & Adult Learning and Training Program (AALTP) and other community-based education projects. These initiatives focus on lifelong learning and skill development for underserved populations in Karachi and Tharparkar.</p>
+      
+      <div class="rainbow-border" style="margin: 2rem 0;">
+        <div>
+          <h3 class="rainbow-text">Shared Vision</h3>
+          <p>Both MGSDO and SEF share a common vision of creating equitable access to quality education and skills training for all, particularly focusing on marginalized communities who have been left behind by traditional education systems.</p>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-bullseye"></i> Collaborative Objectives</h3>
+      <div class="programs-grid">
+        <div class="program-card">
+          <h3><i class="fas fa-user-graduate"></i> Adolescent Education</h3>
+          <p>Providing educational opportunities for adolescents who missed formal schooling, focusing on literacy, numeracy, and life skills.</p>
+        </div>
+        <div class="program-card">
+          <h3><i class="fas fa-users"></i> Adult Learning</h3>
+          <p>Offering flexible learning pathways for adults to acquire basic education and vocational skills for improved livelihoods.</p>
+        </div>
+        <div class="program-card">
+          <h3><i class="fas fa-chart-line"></i> Skill Development</h3>
+          <p>Integrating vocational training with basic education to enhance employability and entrepreneurship.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Programs Section -->
+    <div class="content-card fade-in delay-1">
+      <h2><i class="fas fa-graduation-cap"></i> Collaborative Programs</h2>
+      
+      <div class="tabs">
+        <div class="tab active" data-tab="aaltp">AALTP Program</div>
+        <div class="tab" data-tab="community">Community Schools</div>
+        <div class="tab" data-tab="vocational">Vocational Training</div>
+      </div>
+      
+      <div class="tab-content active" id="aaltp">
+        <h3><i class="fas fa-book-reader"></i> Adolescent & Adult Learning and Training Program (AALTP)</h3>
+        <p>The AALTP program focuses on providing second-chance education to adolescents and adults who missed formal schooling opportunities. The program combines basic education with practical skills training.</p>
+        
+        <div class="programs-grid">
+          <div class="program-card">
+            <h3><i class="fas fa-language"></i> Literacy Component</h3>
+            <p>Comprehensive literacy program in local languages with focus on functional reading and writing skills.</p>
+            <ul>
+              <li>Basic literacy in Sindhi/Urdu</li>
+              <li>Numeracy skills</li>
+              <li>Digital literacy basics</li>
+            </ul>
+          </div>
+          <div class="program-card">
+            <h3><i class="fas fa-tools"></i> Skills Training</h3>
+            <p>Vocational skills training aligned with local economic opportunities and market demands.</p>
+            <ul>
+              <li>Tailoring and stitching</li>
+              <li>Mobile phone repair</li>
+              <li>Basic computer skills</li>
+            </ul>
+          </div>
+          <div class="program-card">
+            <h3><i class="fas fa-hand-holding-heart"></i> Life Skills</h3>
+            <p>Development of essential life skills for personal growth and community participation.</p>
+            <ul>
+              <li>Health and hygiene education</li>
+              <li>Financial literacy</li>
+              <li>Communication skills</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="community">
+        <h3><i class="fas fa-school"></i> Community-Based Schools</h3>
+        <p>Establishing community schools in remote areas to provide access to quality education where formal schools are unavailable or inaccessible.</p>
+        
+        <div class="programs-grid">
+          <div class="program-card">
+            <h3><i class="fas fa-map-marker-alt"></i> Remote Access</h3>
+            <p>Setting up learning centers in hard-to-reach communities with limited educational infrastructure.</p>
+          </div>
+          <div class="program-card">
+            <h3><i class="fas fa-chalkboard-teacher"></i> Local Teachers</h3>
+            <p>Training and employing local community members as teachers to ensure cultural relevance and sustainability.</p>
+          </div>
+          <div class="program-card">
+            <h3><i class="fas fa-child"></i> Child-Friendly</h3>
+            <p>Creating safe, inclusive learning environments particularly focused on girls' education.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="vocational">
+        <h3><i class="fas fa-briefcase"></i> Integrated Vocational Training</h3>
+        <p>Combining education with market-relevant vocational skills to enhance employment opportunities for youth and adults.</p>
+        
+        <div class="programs-grid">
+          <div class="program-card">
+            <h3><i class="fas fa-sewing-machine"></i> Textile Skills</h3>
+            <p>Training in tailoring, embroidery, and textile design for local market opportunities.</p>
+          </div>
+          <div class="program-card">
+            <h3><i class="fas fa-mobile-alt"></i> Technology Skills</h3>
+            <p>Basic computer literacy and mobile repair skills for emerging digital economy.</p>
+          </div>
+          <div class="program-card">
+            <h3><i class="fas fa-utensils"></i> Food Processing</h3>
+            <p>Training in food preservation and processing to reduce waste and create income opportunities.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impact Statistics -->
+    <div class="content-card fade-in delay-2">
+      <h2><i class="fas fa-chart-line"></i> Collaborative Impact</h2>
+      <div class="stats-section">
+        <div class="stat-item">
+          <span class="stat-number">1,200+</span>
+          <span class="stat-label">Learners Reached</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">28</span>
+          <span class="stat-label">Learning Centers</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">65%</span>
+          <span class="stat-label">Female Participation</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">350+</span>
+          <span class="stat-label">Vocational Graduates</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="content-card fade-in">
+      <h2><i class="fas fa-history"></i> Collaboration Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <h3>2018</h3>
+            <p>Initial partnership established with focus on adult literacy programs in Tharparkar district.</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <h3>2019</h3>
+            <p>Expansion to Karachi with AALTP program implementation in urban slum areas.</p>
+          </div>
+        </div>
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <h3>2020</h3>
+            <p>Integration of vocational training components into educational programs.</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <h3>2021</h3>
+            <p>Digital literacy component added to address growing technology needs.</p>
+          </div>
+        </div>
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <h3>2022-Present</h3>
+            <p>Scaling up successful models and introducing community entrepreneurship initiatives.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="content-card fade-in delay-3">
+      <h2><i class="fas fa-comments"></i> Voices from the Community</h2>
+      <div class="testimonials">
+        <div class="testimonial-card">
+          <p class="testimonial-text">"The AALTP program gave me a second chance at education. I dropped out of school at 12, but now at 25, I can read and write, and I've started my own small tailoring business."</p>
+          <p class="testimonial-author">- Ayesha, Program Graduate, Karachi</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"As a community teacher, I've seen how this collaboration has transformed our village. Children who never went to school are now learning, and adults are gaining skills to support their families."</p>
+          <p class="testimonial-author">- Rahim, Community Teacher, Tharparkar</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"The combination of education and vocational training is exactly what our youth need. My daughter learned tailoring skills while completing her basic education, and now she's financially independent."</p>
+          <p class="testimonial-author">- Parent, Umerkot District</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery -->
+    <div class="content-card fade-in">
+      <h2><i class="fas fa-images"></i> SEF-MGSDO in Action</h2>
+      <p>Our collaborative programs bring education and skills training to communities across Sindh.</p>
+      
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7N0-h4ZdvzU-JX7D6dfZW9JM2L5nBMyWtlmCzAtD8NZuQr0UnkXO5zYK6MUxbQEUfNNDBs937irULaSrHd0mSCbw0KrAm8b9XiBZ1ybwU256RYXFhUycHln59phdg60yBmf1n7k24BPbvvbdTgH8e-P0IeATlfO7_YWuVH-74eoQneoNoH9x_clmsPOPZ/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.07_2936dfec.jpg" alt="SEF-MGSDO Collaboration">
+        </div>
+        <div class="gallery-item">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgnzJWOMdDyqLGz8Qm_U_nGMp1Ps2YmFnCHbySZtr6-eJsHgBzhsrLIpuPh77OcnuukVkIJqnR7GGWqksie1hUl4HMFa0hEuTl6__Nn4AmCWWN9B8GgB6EPTEziyDcdCpAXNzlCZRCHqMQRUemUqdA5rMdxlDz_8c8rsc0OLkFPNtcVMFNQe5f4VhSk93s0/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.07_eeb08e74.jpg" alt="Learning Activities">
+        </div>
+        <div class="gallery-item">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9brBorN8Nnt-fJ4U0HEL-DYbaT8wXDG17jq2sNgcvUlcKOQfqG3cSE0IzXsOceWoXXbxvpE9KnMJivWJ6xzvkujjekFYm-2O3w1IO9HFPxIpT-VZsedY_9ltdIg61a0UnQWW9xv-aHbEMbLAQmhmmeA6rpCLLyJuz8chRazpAXITg1COwyzB_YHu2DcDK/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.08_4f1752ce.jpg" alt="Vocational Training">
+        </div>
+        <div class="gallery-item">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFrriRJtrumvMGEeGU3iNZnyMPIH_41YNfFXiSjTEku09YYzDM7yVi6pLKsL104fJv9FViPk5D4Jsh6LjQtkYXWUK2UQcEzNoNdnGnyUtVicJ5tkK7eEwqBQnsS5IB2gZD3SgrjvcDbhTLrgvofefxPwtx8I43L9kibj_I8D-mnqiZg_CIyP2CAQuiULZ4/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.08_cbe6db6b.jpg" alt="Community Engagement">
+        </div>
+      </div>
+    </div>
+
+    <!-- Official Links -->
+    <div class="content-card fade-in">
+      <h2><i class="fas fa-external-link-alt"></i> Official Resources</h2>
+      
+      <div class="rainbow-border" style="margin: 2rem 0;">
+        <div style="text-align: center;">
+          <h3 class="rainbow-text">Sindh Education Foundation</h3>
+          <p>Government of Sindh</p>
+          <a href="https://www.sef.org.pk/" target="_blank" class="btn" style="margin-top: 1rem;">
+            <i class="fas fa-external-link-alt"></i> Visit Official Website
+          </a>
+        </div>
+      </div>
+      
+      <div class="links-section">
+        <div class="link-card">
+          <i class="fas fa-file-pdf fa-2x" style="color: var(--rainbow-1);"></i>
+          <h3>Program Brochure</h3>
+          <a href="#" target="_blank">Download PDF</a>
+        </div>
+        <div class="link-card">
+          <i class="fas fa-newspaper fa-2x" style="color: var(--rainbow-2);"></i>
+          <h3>Annual Report</h3>
+          <a href="#" target="_blank">View Report</a>
+        </div>
+        <div class="link-card">
+          <i class="fas fa-map-marked-alt fa-2x" style="color: var(--rainbow-3);"></i>
+          <h3>Center Locations</h3>
+          <a href="#" target="_blank">View Map</a>
+        </div>
+        <div class="link-card">
+          <i class="fas fa-envelope fa-2x" style="color: var(--rainbow-4);"></i>
+          <h3>Contact SEF</h3>
+          <a href="mailto:info@sef.org.pk">Send Email</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="MGSDO Logo" class="footer-logo">
+    </div>
+    <p>Max Green Skill Development Organization</p>
+    <p>SEF Collaboration Program</p>
+    <p>Karachi & Tharparkar, Sindh, Pakistan</p>
+    <p>Contact: sef-collaboration@mgdo.org | +92 300 1234567</p>
+    <p>&copy; 2025 MGSDO — SEF Collaboration. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Tab functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabs = document.querySelectorAll('.tab');
+      const tabContents = document.querySelectorAll('.tab-content');
+      
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          const tabId = this.getAttribute('data-tab');
+          
+          // Update tabs
+          tabs.forEach(t => {
+            if (t.getAttribute('data-tab') === tabId) {
+              t.classList.add('active');
+            } else {
+              t.classList.remove('active');
+            }
+          });
+          
+          // Update tab contents
+          tabContents.forEach(content => {
+            if (content.id === tabId) {
+              content.classList.add('active');
+            } else {
+              content.classList.remove('active');
+            }
+          });
+        });
+      });
+      
+      // Stats counter animation
+      const statNumbers = document.querySelectorAll('.stat-number');
+      
+      statNumbers.forEach(stat => {
+        const target = parseInt(stat.textContent);
+        let current = 0;
+        const increment = target / 50;
+        
+        const updateNumber = () => {
+          if (current < target) {
+            current += increment;
+            stat.textContent = Math.floor(current) + (stat.textContent.includes('+') ? '+' : 
+                              stat.textContent.includes('%') ? '%' : '');
+            setTimeout(updateNumber, 30);
+          } else {
+            stat.textContent = target + (stat.textContent.includes('+') ? '+' : 
+                              stat.textContent.includes('%') ? '%' : '');
+          }
+        };
+        
+        // Start counter when element is in viewport
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              updateNumber();
+              observer.unobserve(entry.target);
+            }
+          });
+        });
+        
+        observer.observe(stat);
+      });
+      
+      // Button interactions
+      const buttons = document.querySelectorAll('.btn');
+      buttons.forEach(button => {
+        button.addEventListener('click', function() {
+          if (this.textContent.includes('Visit')) {
+            // Already has target="_blank" in link
+          } else if (this.textContent.includes('Download')) {
+            alert('The program brochure will be downloaded shortly.');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

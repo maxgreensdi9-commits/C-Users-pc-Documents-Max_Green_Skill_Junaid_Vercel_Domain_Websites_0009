@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Max Green Skill Development Organization</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #2c7744;
+      --secondary: #4a9c5f;
+      --accent: #16a085;
+      --light: #e8f6f3;
+      --dark: #1e3a28;
+      --rainbow-1: #FF6B6B;
+      --rainbow-2: #FFD166;
+      --rainbow-3: #06D6A0;
+      --rainbow-4: #118AB2;
+      --rainbow-5: #073B4C;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      min-height: 100vh;
+    }
+    
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Header Styles */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--dark);
+      padding: 1rem 0;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .logo-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .logo-img:hover {
+      transform: scale(1.05);
+    }
+    
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-4));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShine 3s ease-in-out infinite alternate;
+    }
+    
+    @keyframes textShine {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+    
+    .tagline {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      background-color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0,0,0,0.1);
+      font-size: 0.9rem;
+    }
+    
+    nav a:hover, nav a.active {
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    
+    .content-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform 0.3s ease;
+    }
+    
+    .content-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .content-card h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .content-card h2 i {
+      color: var(--accent);
+    }
+    
+    .content-card p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    
+    /* Image Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .gallery-item {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      height: 200px;
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(0,0,0,0.2);
+      background: linear-gradient(45deg, var(--rainbow-4), var(--rainbow-3));
+    }
+    
+    /* Links Section */
+    .links-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    
+    .link-card {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    
+    .link-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .link-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: block;
+      margin-top: 0.5rem;
+    }
+    
+    /* Programs Section */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .program-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border-top: 4px solid var(--accent);
+    }
+    
+    .program-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .program-card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    /* Contact Info */
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .contact-item {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .contact-item h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    /* Footer */
+    footer {
+      background: rgba(30, 58, 40, 0.9);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      backdrop-filter: blur(10px);
+    }
+    
+    .footer-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      border: 2px solid white;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.2s; opacity: 0; }
+    .delay-2 { animation-delay: 0.4s; opacity: 0; }
+    .delay-3 { animation-delay: 0.6s; opacity: 0; }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav {
+        margin-top: 1.5rem;
+        justify-content: center;
+      }
+      
+      h1 {
+        font-size: 1.5rem;
+      }
+      
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+    
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .tab {
+      padding: 0.7rem 1.5rem;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .tab.active {
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    /* Rainbow Elements */
+    .rainbow-text {
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% 300%;
+      animation: rainbow 5s ease infinite;
+    }
+    
+    @keyframes rainbow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .rainbow-border {
+      position: relative;
+      border-radius: 15px;
+      padding: 3px;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+      background-size: 300% 300%;
+      animation: rainbow 5s ease infinite;
+    }
+    
+    .rainbow-border > div {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    
+    /* Page Content */
+    .page-content {
+      display: none;
+    }
+    
+    .page-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-bottom: 2rem;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .hero-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      border: 4px solid var(--accent);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-4));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    /* Blog Section Styles */
+    .blog-container {
+      padding: 2rem 0;
+    }
+    
+    .blog-grid {
+      display: flex;
+      flex-wrap: wrap;
+      margin: -1rem;
+    }
+    
+    .blog-card {
+      width: 100%;
+      padding: 1rem;
+    }
+    
+    @media (min-width: 768px) {
+      .blog-card {
+        width: 33.333%;
+      }
+    }
+    
+    .blog-card-inner {
+      height: 100%;
+      border: 2px solid rgba(0,0,0,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      background: white;
+    }
+    
+    .blog-card-inner:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      border-color: var(--accent);
+    }
+    
+    .blog-image {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+    }
+    
+    .blog-content {
+      padding: 1.5rem;
+    }
+    
+    .blog-category {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #6b7280;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    
+    .blog-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 0.75rem;
+    }
+    
+    .blog-description {
+      color: #6b7280;
+      margin-bottom: 1rem;
+      line-height: 1.625;
+    }
+    
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    
+    .blog-link {
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .blog-link:hover {
+      color: var(--primary);
+    }
+    
+    .blog-stats {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      color: #9ca3af;
+      font-size: 0.875rem;
+    }
+    
+    .blog-stat {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 1rem;
+    }
+    
+    .blog-stat:last-child {
+      margin-right: 0;
+    }
+    
+    .blog-icon {
+      width: 1rem;
+      height: 1rem;
+      margin-right: 0.25rem;
+    }
+    
+    /* Contact Form Section */
+    .contact-form-section {
+      position: relative;
+      padding: 3rem 0;
+    }
+    
+    .map-container {
+      position: absolute;
+      inset: 0;
+      background: #e5e7eb;
+    }
+    
+    .map-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(1) contrast(1.2) opacity(0.4);
+    }
+    
+    .form-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+    }
+    
+    .form-card {
+      width: 100%;
+      max-width: 400px;
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      margin-left: auto;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .form-title {
+      color: #1f2937;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-description {
+      color: #6b7280;
+      margin-bottom: 1.5rem;
+      line-height: 1.625;
+    }
+    
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    
+    .form-label {
+      display: block;
+      color: #6b7280;
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-input, .form-textarea {
+      width: 100%;
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 0.75rem;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(22, 160, 133, 0.1);
+    }
+    
+    .form-textarea {
+      height: 8rem;
+      resize: vertical;
+    }
+    
+    .form-button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 0.75rem 1.5rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      width: 100%;
+    }
+    
+    .form-button:hover {
+      background: var(--primary);
+    }
+    
+    .form-note {
+      color: #9ca3af;
+      font-size: 0.75rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+    
+    /* Events Section */
+    .events-container {
+      padding: 2rem 0;
+    }
+    
+    .events-grid {
+      display: flex;
+      flex-wrap: wrap;
+      margin: -1rem;
+    }
+    
+    .event-card {
+      width: 100%;
+      padding: 1rem;
+    }
+    
+    @media (min-width: 768px) {
+      .event-card {
+        width: 50%;
+      }
+    }
+    
+    .event-card-inner {
+      height: 100%;
+      border: 2px solid rgba(0,0,0,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      background: white;
+    }
+    
+    .event-card-inner:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      border-color: var(--accent);
+    }
+    
+    .event-image {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+    }
+    
+    .event-content {
+      padding: 1.5rem;
+    }
+    
+    .event-date {
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .event-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 0.75rem;
+    }
+    
+    .event-description {
+      color: #6b7280;
+      margin-bottom: 1rem;
+      line-height: 1.625;
+    }
+    
+    .event-location {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #6b7280;
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+    }
+    
+    .event-button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .event-button:hover {
+      background: var(--primary);
+    }
+    
+    @media (max-width: 768px) {
+      .form-container {
+        justify-content: center;
+      }
+      
+      .form-card {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo-container">
+        <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="MGSDO Logo" class="logo-img">
+        <div class="logo-text">
+          <h1>Max Green Skill Development Organization</h1>
+          <p class="tagline">Empowering Lives · Building Futures</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a>
+        <a href="#" class="nav-link" data-page="about"><i class="fas fa-info-circle"></i> About Us</a>
+        <a href="#" class="nav-link" data-page="contact"><i class="fas fa-envelope"></i> Contact Us</a>
+        <a href="#" class="nav-link" data-page="events"><i class="fas fa-calendar-alt"></i> Events</a>
+        <a href="#" class="nav-link" data-page="programs"><i class="fas fa-graduation-cap"></i> Programs</a>
+        <a href="#" class="nav-link" data-page="blog"><i class="fas fa-blog"></i> Blog</a>
+        <a href="#" class="nav-link" data-page="aivoice"><i class="fas fa-robot"></i> AI Voice</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Home Page -->
+    <div id="home" class="page-content active">
+      <!-- Hero Section -->
+      <div class="hero fade-in">
+        <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="MGSDO Logo" class="hero-logo">
+        <h2>Welcome to MGSDO</h2>
+        <p>Founded in 2010 under the visionary leadership of Sir Munsif Ali Lashari, MGSDO is dedicated to empowering communities through education, skills, and social development across Sindh and Pakistan.</p>
+        <button id="voiceBtn" class="btn"><i class="fas fa-volume-up"></i> Play Welcome Voice</button>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="content-card fade-in delay-1">
+        <h2><i class="fas fa-link"></i> Quick Links</h2>
+        <div class="links-section">
+          <div class="link-card">
+            <i class="fas fa-eye fa-2x" style="color: var(--rainbow-1);"></i>
+            <h3>Readdy Preview</h3>
+            <a href="https://readdy.link/preview/fcbc410a-a3a4-4946-b189-593512066446/3457858" target="_blank">Visit Site</a>
+          </div>
+          <div class="link-card">
+            <i class="fas fa-server fa-2x" style="color: var(--rainbow-2);"></i>
+            <h3>Hostinger Site</h3>
+            <a href="https://midnightblue-wasp-862327.hostingersite.com/" target="_blank">Visit Site</a>
+          </div>
+          <div class="link-card">
+            <i class="fas fa-cloud fa-2x" style="color: var(--rainbow-3);"></i>
+            <h3>Netlify 0009</h3>
+            <a href="https://maxgreenskills0009.netlify.app/" target="_blank">Visit Site</a>
+          </div>
+          <div class="link-card">
+            <i class="fas fa-globe fa-2x" style="color: var(--rainbow-4);"></i>
+            <h3>Netlify 0010</h3>
+            <a href="https://maxgreenskills0010.netlify.app/" target="_blank">Visit Site</a>
+          </div>
+          <div class="link-card">
+            <i class="fas fa-globe fa-2x" style="color: var(--rainbow-1);"></i>
+            <h3>Netlify 0011</h3>
+            <a href="https://maxgreenskills0011.netlify.app/" target="_blank">Visit Site</a>
+          </div>
+          <div class="link-card">
+            <i class="fas fa-globe fa-2x" style="color: var(--rainbow-2);"></i>
+            <h3>Netlify 0012</h3>
+            <a href="https://maxgreenskills0012.netlify.app/" target="_blank">Visit Site</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activities -->
+      <div class="content-card fade-in delay-2">
+        <h2><i class="fas fa-newspaper"></i> Recent Activities</h2>
+        
+        <div class="rainbow-border">
+          <div>
+            <h3 class="rainbow-text">Monthly Progress Test at MAX GREEN NFE Center</h3>
+            <p>Mukesh Kumar, teacher at MAX GREEN NFE Center Shive Colony UC Bhitaro Taluka Diplo Distt Tharparkar, conducted the monthly progress test and awarded positions to the top-performing students.</p>
+            <p>This activity is part of the Non-Formal Education (NFE) Program, which provides learning opportunities to out-of-school children and adults in marginalized communities.</p>
+            <p>Recognizing students' achievements helps motivate them to continue learning and improving.</p>
+            
+            <div class="gallery">
+              <div class="gallery-item">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7N0-h4ZdvzU-JX7D6dfZW9JM2L5nBMyWtlmCzAtD8NZuQr0UnkXO5zYK6MUxbQEUfNNDBs937irULaSrHd0mSCbw0KrAm8b9XiBZ1ybwU256RYXFhUycHln59phdg60yBmf1n7k24BPbvvbdTgH8e-P0IeATlfO7_YWuVH-74eoQneoNoH9x_clmsPOPZ/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.07_2936dfec.jpg" alt="NFE Center Activity">
+              </div>
+              <div class="gallery-item">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgnzJWOMdDyqLGz8Qm_U_nGMp1Ps2YmFnCHbySZtr6-eJsHgBzhsrLIpuPh77OcnuukVkIJqnR7GGWqksie1hUl4HMFa0hEuTl6__Nn4AmCWWN9B8GgB6EPTEziyDcdCpAXNzlCZRCHqMQRUemUqdA5rMdxlDz_8c8rsc0OLkFPNtcVMFNQe5f4VhSk93s0/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.07_eeb08e74.jpg" alt="Student Recognition">
+              </div>
+              <div class="gallery-item">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9brBorN8Nnt-fJ4U0HEL-DYbaT8wXDG17jq2sNgcvUlcKOQfqG3cSE0IzXsOceWoXXbxvpE9KnMJivWJ6xzvkujjekFYm-2O3w1IO9HFPxIpT-VZsedY_9ltdIg61a0UnQWW9xv-aHbEMbLAQmhmmeA6rpCLLyJuz8chRazpAXITg1COwyzB_YHu2DcDK/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.08_4f1752ce.jpg" alt="Learning Activities">
+              </div>
+              <div class="gallery-item">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFrriRJtrumvMGEeGU3iNZnyMPIH_41YNfFXiSjTEku09YYzDM7yVi6pLKsL104fJv9FViPk5D4Jsh6LjQtkYXWUK2UQcEzNoNdnGnyUtVicJ5tkK7eEwqBQnsS5IB2gZD3SgrjvcDbhTLrgvofefxPwtx8I43L9kibj_I8D-mnqiZg_CIyP2CAQuiULZ4/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.08_cbe6db6b.jpg" alt="Education Progress">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Us Page -->
+    <div id="about" class="page-content">
+      <div class="content-card fade-in">
+        <h2><i class="fas fa-info-circle"></i> About Us</h2>
+        <div class="logo-container" style="justify-content: center; margin-bottom: 2rem;">
+          <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="MGSDO Logo" class="logo-img" style="width: 120px; height: 120px;">
+        </div>
+        <p>Max Green Skill Development Organization (MGSDO) was established in 2010 with a vision to empower communities through education, skill development, and social welfare initiatives.</p>
+        
+        <div class="rainbow-border" style="margin: 2rem 0;">
+          <div>
+            <h3 class="rainbow-text">Our Journey</h3>
+            <p>For over a decade, MGSDO has been working tirelessly to transform lives across Sindh and Pakistan. Under the visionary leadership of Sir Munsif Ali Lashari, we have impacted thousands of lives through our various educational and skill development programs.</p>
+          </div>
+        </div>
+        
+        <h3><i class="fas fa-bullseye"></i> Our Focus Areas</h3>
+        <div class="programs-grid">
+          <div class="program-card">
+            <h3><i class="fas fa-book"></i> Education</h3>
+            <p>Providing access to quality education for children and adults in marginalized communities.</p>
+          </div>
+          <div class="program-card">
+            <h3><i class="fas fa-tools"></i> Skill Development</h3>
+            <p>Vocational training and technical skills for sustainable livelihoods.</p>
+          </div>
+          <div class="program-card">
+            <h3><i class="fas fa-hands-helping"></i> Community Development</h3>
+            <p>Social welfare initiatives and community empowerment programs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Us Page -->
+    <div id="contact" class="page-content">
+      <div class="content-card fade-in">
+        <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+        <p>Get in touch with us for any inquiries, collaborations, or support.</p>
+        
+        <div class="rainbow-border" style="margin: 2rem 0;">
+          <div>
+            <h3 class="rainbow-text">For Website Development</h3>
+            <p>Contact Junaid Ul Haque Sheikh for new website creation and technical support:</p>
+            <p><strong>Phone:</strong> +92 335 9033554 / +92 334 3046525</p>
+            <p><strong>Services:</strong> Website Development, Technical Support, Digital Solutions</p>
+          </div>
+        </div>
+        
+        <div class="contact-info">
+          <div class="contact-item">
+            <h3><i class="fas fa-map-marker-alt"></i> Address</h3>
+            <p>Shaheed Makhdoom Bilawal Society<br>
+            Near Sachal Goth & Safoora Chowrangi<br>
+            Ghazi Goth, Karachi, 75300<br>
+            Sindh, Pakistan</p>
+          </div>
+          
+          <div class="contact-item">
+            <h3><i class="fas fa-phone"></i> Phone</h3>
+            <p><strong>Sir Munsif Lashari</strong><br>
+            +92 333 3900728<br>
+            +92 370 3926106</p>
+          </div>
+          
+          <div class="contact-item">
+            <h3><i class="fas fa-envelope"></i> Email</h3>
+            <p>maxgreensdi9@gmail.com<br>
+            info@maxgreenskills.org</p>
+          </div>
+          
+          <div class="contact-item">
+            <h3><i class="fas fa-clock"></i> Office Hours</h3>
+            <p>Monday – Saturday<br>
+            8:00 AM – 2:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form with Map -->
+      <div class="contact-form-section">
+        <div class="map-container">
+          <iframe class="map-iframe" width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0" title="map" scrolling="no" src="https://maps.google.com/maps?width=100%&height=600&hl=en&q=Karachi+(MGSDO)&ie=UTF8&t=&z=12&iwloc=B&output=embed"></iframe>
+        </div>
+        <div class="form-container">
+          <div class="form-card">
+            <h2 class="form-title">Send Us Feedback</h2>
+            <p class="form-description">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+            <div class="form-group">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label for="message" class="form-label">Message</label>
+              <textarea id="message" name="message" class="form-textarea" placeholder="Your message here..."></textarea>
+            </div>
+            <button class="form-button">Send Message</button>
+            <p class="form-note">We typically respond within 24 hours during business days.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Events Page -->
+    <div id="events" class="page-content">
+      <div class="content-card fade-in">
+        <h2><i class="fas fa-calendar-alt"></i> Upcoming Events</h2>
+        <p>Stay updated with our upcoming events, workshops, and community activities.</p>
+        
+        <div class="events-container">
+          <div class="events-grid">
+            <!-- Event 1 -->
+            <div class="event-card">
+              <div class="event-card-inner">
+                <img class="event-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgcLFkho8P9Pu1rNW-Sv1foWmUXUEZFhcboV9m8QPbQiYs2IgC9nRzvYg7__wor9DHViEZpDPh19X3iGNrZN5U9qd6dfXYkOlpl-IBNRQR8_CR3lrcU5crmiE3REPIgRT8CcoYn7_IyNecF2TTtqK4oWtwzMFNS0lit6JvKxScsKiNi-N8HXLs-M2Lz9RTr/s320/571217309_1205337908318201_2624938032265003216_n.jpg" alt="NFE Center Opening">
+                <div class="event-content">
+                  <div class="event-date">
+                    <i class="fas fa-calendar-day"></i> November 15, 2025
+                  </div>
+                  <h3 class="event-title">Opening of New NFE Centers</h3>
+                  <p class="event-description">Grand opening ceremony for 10 new Non-Formal Education centers in Tharparkar district.</p>
+                  <div class="event-location">
+                    <i class="fas fa-map-marker-alt"></i> Tharparkar, Sindh
+                  </div>
+                  <a href="#" class="event-button">Register Now</a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Event 2 -->
+            <div class="event-card">
+              <div class="event-card-inner">
+                <img class="event-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUZhVRHPmcUQtd1l3rMckZKSNC-d1-UFgrfWBz3wYTnmazeouC5oSbqnqyLd_pcAD2acgL-2ONqapCHacjAMtyXOJ6LhD4QadxPwz9cGRCf9-ByNjfQF40zbuL5zU2pqsIfKL4XkxKJnw_csCR4a0StD7O-ScDzHVMmSHyszhCC8mgkxCWefXjJAEPyk9Y/s320/573853247_1213382487513743_7330894975313270120_n%20(1).jpg" alt="Vocational Training">
+                <div class="event-content">
+                  <div class="event-date">
+                    <i class="fas fa-calendar-day"></i> November 22, 2025
+                  </div>
+                  <h3 class="event-title">Vocational Skills Workshop</h3>
+                  <p class="event-description">Free vocational training workshop for youth in tailoring, IT, and electrical skills.</p>
+                  <div class="event-location">
+                    <i class="fas fa-map-marker-alt"></i> Karachi Central District
+                  </div>
+                  <a href="#" class="event-button">Learn More</a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Event 3 -->
+            <div class="event-card">
+              <div class="event-card-inner">
+                <img class="event-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2NIFYlZwbNwayHWPZmJHhnTU7QfrZtoyv2ex3J5CKkCtLUWHEeK8ShzK80dk4tKXtT7lOqGcvhZOdIi0uDMLC6S125HKAR5rM9jy-RHzoQH1XHjvNXwq5Q-af3VuNo59bW-3nOYajXksNrO5EXB3LnbaKEJv-d0C_aHfXNE-djWKcJKS7sPYcTTV0ccnd/s320/571424486_1205314771653848_6990209506906545292_n.jpg" alt="Community Meeting">
+                <div class="event-content">
+                  <div class="event-date">
+                    <i class="fas fa-calendar-day"></i> December 5, 2025
+                  </div>
+                  <h3 class="event-title">Community Development Meeting</h3>
+                  <p class="event-description">Quarterly meeting with community leaders to discuss education initiatives and skill development programs.</p>
+                  <div class="event-location">
+                    <i class="fas fa-map-marker-alt"></i> Makhdoom Bilawal Village, Karachi
+                  </div>
+                  <a href="#" class="event-button">Join Meeting</a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Event 4 -->
+            <div class="event-card">
+              <div class="event-card-inner">
+                <img class="event-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7N0-h4ZdvzU-JX7D6dfZW9JM2L5nBMyWtlmCzAtD8NZuQr0UnkXO5zYK6MUxbQEUfNNDBs937irULaSrHd0mSCbw0KrAm8b9XiBZ1ybwU256RYXFhUycHln59phdg60yBmf1n7k24BPbvvbdTgH8e-P0IeATlfO7_YWuVH-74eoQneoNoH9x_clmsPOPZ/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.07_2936dfec.jpg" alt="Teacher Training">
+                <div class="event-content">
+                  <div class="event-date">
+                    <i class="fas fa-calendar-day"></i> December 12, 2025
+                  </div>
+                  <h3 class="event-title">Teacher Training Program</h3>
+                  <p class="event-description">Professional development workshop for NFE teachers focusing on modern teaching methodologies.</p>
+                  <div class="event-location">
+                    <i class="fas fa-map-marker-alt"></i> MGSDO Training Center, Karachi
+                  </div>
+                  <a href="#" class="event-button">Apply Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Past Events -->
+      <div class="content-card fade-in delay-1">
+        <h2><i class="fas fa-history"></i> Past Events</h2>
+        <p>Take a look at our recently concluded events and their impact.</p>
+        
+        <div class="events-container">
+          <div class="events-grid">
+            <!-- Past Event 1 -->
+            <div class="event-card">
+              <div class="event-card-inner">
+                <img class="event-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_GP0AL2u_26Ao8raT6Oqy_IgZdZdwumYlooKBU13R5NhZw4wkq61-hhsSTBc6EAKpopxZHFXQ6IYP4wDwMYfXw3zdvX0-2VZmviTJOoBsLtAouqA32KiXfZk3K4Amp6TTAzGHe8HpRn-oeZKuLE2HURvs12ZdVkuUrj8HOUbq1CdjZ4ApDJ5Pi3OcjtUS/s320/575106130_1213382494180409_920479327953157041_n.jpg" alt="Monitoring Visit">
+                <div class="event-content">
+                  <div class="event-date">
+                    <i class="fas fa-calendar-day"></i> October 28, 2025
+                  </div>
+                  <h3 class="event-title">Surprise Monitoring Visits</h3>
+                  <p class="event-description">CEO Mr. Munsif Lashari conducted surprise monitoring visits to NFE centers across Tharparkar.</p>
+                  <div class="event-location">
+                    <i class="fas fa-map-marker-alt"></i> Tharparkar District
+                  </div>
+                  <a href="#" class="event-button">View Photos</a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Past Event 2 -->
+            <div class="event-card">
+              <div class="event-card-inner">
+                <img class="event-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjQXwznitt7isGTD7hbSrJO0loMWiVXH21lqo3c2Tssf7rX3yO3kawq0IT0D7zpwH2o1zscdDdd4MUZpa8QVPSNR_dMYP1p8idKJzgj4qZ59pqGymxgoXBR3GVQpn4lAZe-iLDbpXJCYZ2xxj4-PZej0G8e_3vo_e03X7RnO7EZQJ0s1ISxAJtWxWo0GgeG/s320/572950817_1208285218023470_99169709076707602_n.jpg" alt="LoU Signing">
+                <div class="event-content">
+                  <div class="event-date">
+                    <i class="fas fa-calendar-day"></i> October 15, 2025
+                  </div>
+                  <h3 class="event-title">LoU Signing Ceremony</h3>
+                  <p class="event-description">Letter of Understanding signing for 133 NFE Centers at Beach Luxury Hotel, Karachi.</p>
+                  <div class="event-location">
+                    <i class="fas fa-map-marker-alt"></i> Beach Luxury Hotel, Karachi
+                  </div>
+                  <a href="#" class="event-button">See Details</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Programs Page -->
+    <div id="programs" class="page-content">
+      <div class="content-card fade-in">
+        <h2><i class="fas fa-graduation-cap"></i> Our Programs</h2>
+        <p>MGSDO runs four major programs under the leadership of Sir Munsif Ali Lashari:</p>
+        
+        <div class="programs-grid">
+          <div class="program-card">
+            <h3><i class="fas fa-book-open"></i> Non-Formal Education (NFE)</h3>
+            <p>Literacy and life skills for out-of-school youth and adults in marginalized communities.</p>
+            <p>Provides basic education to those who missed formal schooling opportunities.</p>
+          </div>
+          <div class="program-card">
+            <h3><i class="fas fa-school"></i> Sindh Education Foundation (SEF)</h3>
+            <p>Partnership for quality education for underprivileged children across Sindh.</p>
+            <p>Focuses on improving access to education in remote areas.</p>
+          </div>
+          <div class="program-card">
+            <h3><i class="fas fa-tools"></i> NAVTTC</h3>
+            <p>Vocational training courses for employment and entrepreneurship opportunities.</p>
+            <p>Skills development in various trades and technical fields.</p>
+          </div>
+          <div class="program-card">
+            <h3><i class="fas fa-cogs"></i> BBSHRRDB</h3>
+            <p>Technical training programs for sustainable livelihoods and community development.</p>
+            <p>Research-based skill development initiatives.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blog Page -->
+    <div id="blog" class="page-content">
+      <div class="content-card fade-in">
+        <h2><i class="fas fa-blog"></i> Latest News & Updates</h2>
+        <p>Stay updated with the latest activities, events, and achievements of MGSDO.</p>
+        
+        <div class="blog-container">
+          <div class="blog-grid">
+            <!-- Blog Post 1 -->
+            <div class="blog-card">
+              <div class="blog-card-inner">
+                <img class="blog-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7N0-h4ZdvzU-JX7D6dfZW9JM2L5nBMyWtlmCzAtD8NZuQr0UnkXO5zYK6MUxbQEUfNNDBs937irULaSrHd0mSCbw0KrAm8b9XiBZ1ybwU256RYXFhUycHln59phdg60yBmf1n7k24BPbvvbdTgH8e-P0IeATlfO7_YWuVH-74eoQneoNoH9x_clmsPOPZ/s320/WhatsApp%20Image%202025-11-06%20at%2006.27.07_2936dfec.jpg" alt="Monthly Progress Test">
+                <div class="blog-content">
+                  <span class="blog-category">Education</span>
+                  <h3 class="blog-title">Monthly Progress Test at NFE Center</h3>
+                  <p class="blog-description">Mukesh Kumar conducted monthly progress tests and awarded positions to top-performing students at MAX GREEN NFE Center.</p>
+                  <div class="blog-meta">
+                    <a href="#" class="blog-link">Learn More
+                      <svg class="blog-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="M12 5l7 7-7 7"></path>
+                      </svg>
+                    </a>
+                    <div class="blog-stats">
+                      <span class="blog-stat">
+                        <svg class="blog-icon" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                          <circle cx="12" cy="12" r="3"></circle>
+                        </svg>1.2K
+                      </span>
+                      <span class="blog-stat">
+                        <svg class="blog-icon" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                          <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"></path>
+                        </svg>6
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Blog Post 2 -->
+            <div class="blog-card">
+              <div class="blog-card-inner">
+                <img class="blog-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUZhVRHPmcUQtd1l3rMckZKSNC-d1-UFgrfWBz3wYTnmazeouC5oSbqnqyLd_pcAD2acgL-2ONqapCHacjAMtyXOJ6LhD4QadxPwz9cGRCf9-ByNjfQF40zbuL5zU2pqsIfKL4XkxKJnw_csCR4a0StD7O-ScDzHVMmSHyszhCC8mgkxCWefXjJAEPyk9Y/s320/573853247_1213382487513743_7330894975313270120_n%20(1).jpg" alt="Monitoring Visit">
+                <div class="blog-content">
+                  <span class="blog-category">Monitoring</span>
+                  <h3 class="blog-title">Surprise Monitoring Visits in Tharparkar</h3>
+                  <p class="blog-description">CEO Mr. Munsif Lashari and DEO Mr. Kastoor Chand conducted surprise monitoring visits to various NFE Centres across District Tharparkar.</p>
+                  <div class="blog-meta">
+                    <a href="#" class="blog-link">Learn More
+                      <svg class="blog-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="M12 5l7 7-7 7"></path>
+                      </svg>
+                    </a>
+                    <div class="blog-stats">
+                      <span class="blog-stat">
+                        <svg class="blog-icon" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                          <circle cx="12" cy="12" r="3"></circle>
+                        </svg>956
+                      </span>
+                      <span class="blog-stat">
+                        <svg class="blog-icon" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                          <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"></path>
+                        </svg>12
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Blog Post 3 -->
+            <div class="blog-card">
+              <div class="blog-card-inner">
+                <img class="blog-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgcLFkho8P9Pu1rNW-Sv1foWmUXUEZFhcboV9m8QPbQiYs2IgC9nRzvYg7__wor9DHViEZpDPh19X3iGNrZN5U9qd6dfXYkOlpl-IBNRQR8_CR3lrcU5crmiE3REPIgRT8CcoYn7_IyNecF2TTtqK4oWtwzMFNS0lit6JvKxScsKiNi-N8HXLs-M2Lz9RTr/s320/571217309_1205337908318201_2624938032265003216_n.jpg" alt="LoU Signing">
+                <div class="blog-content">
+                  <span class="blog-category">Partnership</span>
+                  <h3 class="blog-title">Letter of Understanding Signing Ceremony</h3>
+                  <p class="blog-description">CEO Mr. Munsif Lashari participated in LoU signing and opening ceremony of 133 NFE Centers at Beach Luxury Hotel, Karachi.</p>
+                  <div class="blog-meta">
+                    <a href="#" class="blog-link">Learn More
+                      <svg class="blog-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="M12 5l7 7-7 7"></path>
+                      </svg>
+                    </a>
+                    <div class="blog-stats">
+                      <span class="blog-stat">
+                        <svg class="blog-icon" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                          <circle cx="12" cy="12" r="3"></circle>
+                        </svg>1.5K
+                      </span>
+                      <span class="blog-stat">
+                        <svg class="blog-icon" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                          <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"></path>
+                        </svg>23
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Voice Page -->
+    <div id="aivoice" class="page-content">
+      <div class="content-card fade-in">
+        <h2><i class="fas fa-robot"></i> AI Voice Assistant</h2>
+        <p>Welcome to the MGSDO AI Voice Assistant. Click the button below to hear information about our organization.</p>
+        
+        <div style="text-align: center; padding: 2rem;">
+          <button id="aiVoiceBtn" class="btn" style="font-size: 1.2rem; padding: 1rem 2rem;">
+            <i class="fas fa-play-circle"></i> Play AI Voice Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="MGSDO Logo" class="footer-logo">
+    <p>© 2025 Max Green Skill Development Organization | Managed by Sir Munsif Ali Lashari (CEO)</p>
+    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Empowering Communities Through Education & Skills Development</p>
+  </footer>
+
+  <script>
+    // Navigation functionality
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        // Remove active class from all links and pages
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+        
+        // Add active class to clicked link and corresponding page
+        link.classList.add('active');
+        document.getElementById(link.dataset.page).classList.add('active');
+      });
+    });
+    
+    // Voice button functionality
+    document.getElementById('voiceBtn').addEventListener('click', function() {
+      // Create speech synthesis
+      const speech = new SpeechSynthesisUtterance();
+      speech.text = "Welcome to Max Green Skill Development Organization. Founded in 2010 under the visionary leadership of Sir Munsif Ali Lashari, MGSDO is dedicated to empowering communities through education, skills, and social development across Sindh and Pakistan.";
+      speech.volume = 1;
+      speech.rate = 1;
+      speech.pitch = 1;
+      
+      // Speak the text
+      window.speechSynthesis.speak(speech);
+      
+      // Change button text while speaking
+      this.innerHTML = '<i class="fas fa-volume-up"></i> Playing...';
+      
+      // Reset button text when done
+      speech.onend = function() {
+        document.getElementById('voiceBtn').innerHTML = '<i class="fas fa-volume-up"></i> Play Welcome Voice';
+      };
+    });
+    
+    // AI Voice button functionality
+    document.getElementById('aiVoiceBtn').addEventListener('click', function() {
+      // Create speech synthesis
+      const speech = new SpeechSynthesisUtterance();
+      speech.text = "Welcome to the Max Green Skill Development Organization AI Voice Assistant. We are dedicated to empowering communities through education and skills development. Our programs include Non-Formal Education, Sindh Education Foundation partnership, NAVTTC vocational training, and BBSHRRDB technical programs. For more information, please visit our website or contact us directly.";
+      speech.volume = 1;
+      speech.rate = 1;
+      speech.pitch = 1;
+      
+      // Speak the text
+      window.speechSynthesis.speak(speech);
+      
+      // Change button text while speaking
+      this.innerHTML = '<i class="fas fa-volume-up"></i> Playing AI Voice...';
+      
+      // Reset button text when done
+      speech.onend = function() {
+        document.getElementById('aiVoiceBtn').innerHTML = '<i class="fas fa-play-circle"></i> Play AI Voice Message';
+      };
+    });
+    
+    // Contact form submission
+    document.querySelector('.form-button').addEventListener('click', function() {
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      
+      if (email && message) {
+        alert('Thank you for your feedback! We will get back to you soon.');
+        document.getElementById('email').value = '';
+        document.getElementById('message').value = '';
+      } else {
+        alert('Please fill in both email and message fields.');
+      }
+    });
+    
+    // Add animation to elements when they come into view
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+    
+    // Observe all content cards
+    document.querySelectorAll('.content-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>

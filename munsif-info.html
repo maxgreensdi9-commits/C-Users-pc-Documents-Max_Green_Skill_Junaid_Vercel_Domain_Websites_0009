@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sir Munsif Ali Lashari — MGSDO Information 0001</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #2c7744;
+      --secondary: #4a9c5f;
+      --accent: #16a085;
+      --light: #e8f6f3;
+      --dark: #1e3a28;
+      --rainbow-1: #FF6B6B;
+      --rainbow-2: #FFD166;
+      --rainbow-3: #06D6A0;
+      --rainbow-4: #118AB2;
+      --rainbow-5: #073B4C;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      min-height: 100vh;
+    }
+    
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Header Styles */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--dark);
+      padding: 1rem 0;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .logo-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .logo-img:hover {
+      transform: scale(1.05);
+    }
+    
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-4));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShine 3s ease-in-out infinite alternate;
+    }
+    
+    @keyframes textShine {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+    
+    .tagline {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      background-color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0,0,0,0.1);
+      font-size: 0.9rem;
+    }
+    
+    nav a:hover, nav a.active {
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    
+    .content-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform 0.3s ease;
+    }
+    
+    .content-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .content-card h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .content-card h2 i {
+      color: var(--accent);
+    }
+    
+    .content-card h3 {
+      color: var(--primary);
+      margin: 1.5rem 0 1rem;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .content-card p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    
+    .content-card ol, .content-card ul {
+      margin-left: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .content-card li {
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+    }
+    
+    /* Footer */
+    footer {
+      background: rgba(30, 58, 40, 0.9);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      backdrop-filter: blur(10px);
+    }
+    
+    .footer-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      border: 2px solid white;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.2s; opacity: 0; }
+    .delay-2 { animation-delay: 0.4s; opacity: 0; }
+    .delay-3 { animation-delay: 0.6s; opacity: 0; }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav {
+        margin-top: 1.5rem;
+        justify-content: center;
+      }
+      
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+    
+    /* Rainbow Elements */
+    .rainbow-text {
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% 300%;
+      animation: rainbow 5s ease infinite;
+    }
+    
+    @keyframes rainbow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .rainbow-border {
+      position: relative;
+      border-radius: 15px;
+      padding: 3px;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+      background-size: 300% 300%;
+      animation: rainbow 5s ease infinite;
+    }
+    
+    .rainbow-border > div {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    
+    /* Leadership Section */
+    .leadership-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .leader-image {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--accent);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      margin-bottom: 1.5rem;
+    }
+    
+    .leader-title {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    
+    .leader-name {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    
+    /* Partnership Cards */
+    .partnerships-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .partnership-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border-top: 4px solid var(--accent);
+    }
+    
+    .partnership-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .partnership-card h4 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+    }
+    
+    /* Contact Section */
+    .contact-section {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-top: 2rem;
+      text-align: center;
+    }
+    
+    .contact-title {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+    
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+    
+    .contact-person {
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 1.2rem;
+    }
+    
+    .contact-numbers {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .contact-number {
+      background: var(--light);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    
+    .contact-purpose {
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo-container">
+        <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="MGSDO Logo" class="logo-img">
+        <div class="logo-text">
+          <h1>Sir Munsif Ali Lashari — Information 0001</h1>
+          <p class="tagline">Founder & CEO — Max Green Skill Development Organization</p>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+        <a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a>
+        <a href="programs.html"><i class="fas fa-graduation-cap"></i> Programs</a>
+        <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+        <a href="munsif-info.html" class="active"><i class="fas fa-user-tie"></i> Sir Munsif Info</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Leadership Profile -->
+    <div class="content-card fade-in">
+      <div class="leadership-section">
+        <!-- Placeholder for Sir Munsif's photo - using MGSDO logo for now -->
+        <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="Sir Munsif Ali Lashari" class="leader-image">
+        <div class="leader-title">Founder & Chief Executive Officer</div>
+        <div class="leader-name">Sir Munsif Ali Lashari</div>
+        <p>Visionary leader dedicated to empowering communities through education and skill development since 2010.</p>
+      </div>
+      
+      <div class="rainbow-border" style="margin: 2rem 0;">
+        <div>
+          <h3 class="rainbow-text">Leadership Philosophy</h3>
+          <p>Sir Munsif Ali Lashari is the Founder and Chief Executive Officer of the <b>Max Green Skill Development Organization (MGSDO)</b>. Since 2010 he has led numerous initiatives in education, literacy, and vocational skills development throughout Sindh.</p>
+          <p>Under his leadership, MGSDO has become a model organization promoting "Education for All — Empowerment for Life."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Partnerships -->
+    <div class="content-card fade-in delay-1">
+      <h2><i class="fas fa-handshake"></i> Core Partnerships & Affiliations</h2>
+      <p>Sir Munsif Ali Lashari has established strategic partnerships with key organizations to advance MGSDO's mission:</p>
+      
+      <div class="partnerships-grid">
+        <div class="partnership-card">
+          <h4><i class="fas fa-book-open"></i> Non-Formal Education (NFE)</h4>
+          <p>Programs empowering out-of-school children and adults with basic literacy and skills training across marginalized communities in Sindh.</p>
+        </div>
+        
+        <div class="partnership-card">
+          <h4><i class="fas fa-school"></i> Sindh Education Foundation (SEF)</h4>
+          <p>Collaborations for Adolescent & Adult Learning and Training Programs (AALTP) and community schools across Sindh, focusing on quality education for underprivileged children.</p>
+        </div>
+        
+        <div class="partnership-card">
+          <h4><i class="fas fa-tools"></i> NAVTTC</h4>
+          <p>National-level skill development and youth training programs providing vocational courses for employment and entrepreneurship opportunities.</p>
+        </div>
+        
+        <div class="partnership-card">
+          <h4><i class="fas fa-cogs"></i> BBSHRRDB</h4>
+          <p>Professional training for youth and women entrepreneurship through technical training programs for sustainable livelihoods and community development.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impact and Achievements -->
+    <div class="content-card fade-in delay-2">
+      <h2><i class="fas fa-trophy"></i> Impact & Achievements</h2>
+      
+      <div class="rainbow-border" style="margin: 2rem 0;">
+        <div>
+          <h3 class="rainbow-text">Transforming Communities Through Education</h3>
+          <p>Under Sir Munsif Ali Lashari's visionary leadership, MGSDO has:</p>
+          <ul>
+            <li>Established numerous education centers across Sindh province</li>
+            <li>Provided literacy and skills training to thousands of out-of-school youth and adults</li>
+            <li>Created sustainable livelihood opportunities through vocational training</li>
+            <li>Partnered with government and international organizations to expand reach</li>
+            <li>Empowered women through specialized skill development programs</li>
+            <li>Transformed marginalized communities through education initiatives</li>
+          </ul>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-bullseye"></i> Vision for the Future</h3>
+      <p>Sir Munsif Ali Lashari continues to drive MGSDO's mission forward with a clear vision to expand educational access, enhance skill development programs, and create more opportunities for underprivileged communities across Pakistan.</p>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="content-card fade-in delay-3">
+      <h2><i class="fas fa-laptop-code"></i> Website Development Contact</h2>
+      
+      <div class="contact-section">
+        <h3 class="contact-title">For Creation of New Websites</h3>
+        <div class="contact-info">
+          <div class="contact-person">Junaid Ul Haque Sheikh</div>
+          <div class="contact-numbers">
+            <div class="contact-number">📱 +92 335 903 3554</div>
+            <div class="contact-number">📱 +92 334 304 6525</div>
+          </div>
+          <div class="contact-purpose">Website Development, Technical Support, Digital Solutions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=c1-l-pHNIn8Q7kNvwF5tQy7&_nc_oc=Adk5nEumoFXqUdEXG1sVdL22vNqeetyYpuhq0_VZotHVrcFikOozWpAssBZsiXMLhDA&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=rA9ofr8xUBxiDy-19XwRHg&oh=00_AfgDzcTCS_D2kp5XZJv5BYBRVFHQ954oo-41reaDLXk9Dw&oe=69154753" alt="MGSDO Logo" class="footer-logo">
+    <p>© 2025 Max Green Skill Development Organization | Sir Munsif Ali Lashari (Chief Executive Officer)</p>
+    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Empowering Communities Through Education & Skills Development</p>
+  </footer>
+
+  <script>
+    // Add animation to elements when they come into view
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+    
+    // Observe all content cards
+    document.querySelectorAll('.content-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>

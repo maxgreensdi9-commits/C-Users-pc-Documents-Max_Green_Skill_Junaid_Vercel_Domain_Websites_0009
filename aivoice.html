@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Voice Assistant — Max Green Skill Development Organization</title>
+  <style>
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #2c7744;
+      --secondary: #4a9c5f;
+      --accent: #16a085;
+      --light: #e8f6f3;
+      --dark: #1e3a28;
+      --rainbow-1: #FF6B6B;
+      --rainbow-2: #FFD166;
+      --rainbow-3: #06D6A0;
+      --rainbow-4: #118AB2;
+      --rainbow-5: #073B4C;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Header Styles */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--dark);
+      padding: 1.5rem 0;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+    }
+    
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .logo {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--rainbow-3), var(--rainbow-4));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-4));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShine 3s ease-in-out infinite alternate;
+    }
+    
+    @keyframes textShine {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+    
+    .tagline {
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      background-color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    
+    nav a:hover, nav a.active {
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      flex: 1;
+    }
+    
+    .content-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform 0.3s ease;
+    }
+    
+    .content-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .content-card h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .content-card h2 i {
+      color: var(--accent);
+    }
+    
+    .content-card p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    
+    /* AI Voice Section */
+    .ai-voice-container {
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .voice-animation {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 2rem;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .voice-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      animation: voicePulse 2s infinite;
+    }
+    
+    .voice-circle:nth-child(1) {
+      width: 100%;
+      height: 100%;
+      animation-delay: 0s;
+    }
+    
+    .voice-circle:nth-child(2) {
+      width: 80%;
+      height: 80%;
+      animation-delay: 0.2s;
+    }
+    
+    .voice-circle:nth-child(3) {
+      width: 60%;
+      height: 60%;
+      animation-delay: 0.4s;
+    }
+    
+    .voice-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      z-index: 10;
+    }
+    
+    @keyframes voicePulse {
+      0% {
+        transform: scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.5);
+        opacity: 0;
+      }
+    }
+    
+    .voice-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      margin: 1rem 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      font-size: 1.1rem;
+    }
+    
+    .voice-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(0,0,0,0.2);
+      background: linear-gradient(45deg, var(--rainbow-4), var(--rainbow-3));
+    }
+    
+    .voice-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .voice-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .control-btn {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--light);
+      border-radius: 30px;
+      padding: 0.7rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .control-btn:hover {
+      background: var(--light);
+      transform: translateY(-2px);
+    }
+    
+    /* Voice Messages */
+    .voice-messages {
+      margin-top: 2rem;
+      text-align: left;
+    }
+    
+    .message-option {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--accent);
+    }
+    
+    .message-option:hover {
+      background: rgba(255, 255, 255, 1);
+      transform: translateX(5px);
+    }
+    
+    /* Footer */
+    footer {
+      background: rgba(30, 58, 40, 0.9);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      backdrop-filter: blur(10px);
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.2s; opacity: 0; }
+    .delay-2 { animation-delay: 0.4s; opacity: 0; }
+    .delay-3 { animation-delay: 0.6s; opacity: 0; }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav {
+        margin-top: 1.5rem;
+        justify-content: center;
+      }
+      
+      h1 {
+        font-size: 1.6rem;
+      }
+      
+      .voice-controls {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .control-btn {
+        width: 80%;
+      }
+    }
+    
+    /* Rainbow Elements */
+    .rainbow-text {
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% 300%;
+      animation: rainbow 5s ease infinite;
+    }
+    
+    @keyframes rainbow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo-container">
+        <div class="logo">MG</div>
+        <div>
+          <h1>AI Voice Assistant</h1>
+          <p class="tagline">Max Green Skill Development Organization</p>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+        <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+        <a href="aivoice.html" class="active"><i class="fas fa-robot"></i> AI Voice</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- AI Voice Introduction -->
+    <div class="content-card fade-in">
+      <h2><i class="fas fa-robot"></i> AI Voice Assistant</h2>
+      <p>Welcome to the MGSDO AI Voice Assistant. This interactive feature allows you to listen to information about our organization, programs, and initiatives using advanced text-to-speech technology.</p>
+      
+      <div class="rainbow-border" style="margin: 2rem 0; padding: 3px; border-radius: 15px; background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5)); background-size: 300% 300%; animation: rainbow 5s ease infinite;">
+        <div style="background: white; border-radius: 12px; padding: 1.5rem;">
+          <h3 class="rainbow-text">How It Works</h3>
+          <p>Simply select a message option below and click the play button to hear the AI voice. You can adjust the voice settings using the controls provided.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Voice Interface -->
+    <div class="content-card fade-in delay-1">
+      <h2><i class="fas fa-microphone-alt"></i> Voice Interface</h2>
+      
+      <div class="ai-voice-container">
+        <div class="voice-animation">
+          <div class="voice-circle"></div>
+          <div class="voice-circle"></div>
+          <div class="voice-circle"></div>
+          <div class="voice-icon">
+            <i class="fas fa-microphone"></i>
+          </div>
+        </div>
+        
+        <p>Click the button below to hear the AI welcome message:</p>
+        
+        <button id="voiceBtn" class="voice-btn">
+          <i class="fas fa-play"></i> Play Welcome Message
+        </button>
+        
+        <div class="voice-controls">
+          <button class="control-btn" id="pauseBtn">
+            <i class="fas fa-pause"></i> Pause
+          </button>
+          <button class="control-btn" id="resumeBtn">
+            <i class="fas fa-play"></i> Resume
+          </button>
+          <button class="control-btn" id="stopBtn">
+            <i class="fas fa-stop"></i> Stop
+          </button>
+          <button class="control-btn" id="speedDownBtn">
+            <i class="fas fa-tachometer-alt"></i> Slower
+          </button>
+          <button class="control-btn" id="speedUpBtn">
+            <i class="fas fa-tachometer-alt"></i> Faster
+          </button>
+        </div>
+        
+        <div style="margin-top: 1rem;">
+          <p>Voice Speed: <span id="speedValue">1.0</span>x</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Voice Message Options -->
+    <div class="content-card fade-in delay-2">
+      <h2><i class="fas fa-comment-dots"></i> Message Options</h2>
+      <p>Select from these pre-defined messages to hear information about MGSDO:</p>
+      
+      <div class="voice-messages">
+        <div class="message-option" data-message="welcome">
+          <h3><i class="fas fa-star"></i> Welcome Message</h3>
+          <p>Introduction to Max Green Skill Development Organization</p>
+        </div>
+        
+        <div class="message-option" data-message="programs">
+          <h3><i class="fas fa-graduation-cap"></i> Our Programs</h3>
+          <p>Information about NFE, SEF, NAVTTC, and BBSHRRDB programs</p>
+        </div>
+        
+        <div class="message-option" data-message="mission">
+          <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+          <p>MGSDO's mission and vision for community development</p>
+        </div>
+        
+        <div class="message-option" data-message="achievements">
+          <h3><i class="fas fa-trophy"></i> Our Achievements</h3>
+          <p>Key milestones and impact of MGSDO since 2010</p>
+        </div>
+        
+        <div class="message-option" data-message="contact">
+          <h3><i class="fas fa-address-book"></i> Contact Information</h3>
+          <p>How to get in touch with MGSDO for collaboration</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Message -->
+    <div class="content-card fade-in delay-3">
+      <h2><i class="fas fa-edit"></i> Custom Message</h2>
+      <p>Enter your own text to be converted to speech:</p>
+      
+      <div style="margin-top: 1.5rem;">
+        <textarea id="customMessage" rows="4" style="width: 100%; padding: 1rem; border: 1px solid var(--light); border-radius: 10px; font-family: inherit; resize: vertical;" placeholder="Type your message here...">Max Green Skill Development Organization is empowering communities through education and skills development.</textarea>
+        
+        <div style="margin-top: 1rem; text-align: center;">
+          <button id="customVoiceBtn" class="voice-btn">
+            <i class="fas fa-play-circle"></i> Play Custom Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Max Green Skill Development Organization | AI Voice Feature</p>
+    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Empowering Communities Through Technology & Innovation</p>
+  </footer>
+
+  <script>
+    // Speech synthesis setup
+    let speech = new SpeechSynthesisUtterance();
+    let voices = [];
+    let speechRate = 1.0;
+    
+    // Initialize voices
+    function loadVoices() {
+      voices = window.speechSynthesis.getVoices();
+      // Try to find a suitable voice
+      const preferredVoices = ['Microsoft Zira', 'Google UK English Female', 'Google US English'];
+      for (let voice of voices) {
+        if (preferredVoices.includes(voice.name)) {
+          speech.voice = voice;
+          break;
+        }
+      }
+      // Fallback to first available voice
+      if (!speech.voice && voices.length > 0) {
+        speech.voice = voices[0];
+      }
+    }
+    
+    // Load voices when they become available
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices();
+    
+    // Message definitions
+    const messages = {
+      welcome: "Welcome to Max Green Skill Development Organization. Founded in 2010 under the visionary leadership of Sir Munsif Ali Lashari, MGSDO is dedicated to empowering communities through education, skills, and social development across Sindh and Pakistan.",
+      
+      programs: "Max Green Skill Development Organization runs four major programs: Non-Formal Education or NFE, which provides literacy and life skills to out-of-school youth and adults. Sindh Education Foundation or SEF partnership, which focuses on quality education for underprivileged children. NAVTTC vocational training programs for employment and entrepreneurship. And BBSHRRDB technical training for sustainable livelihoods.",
+      
+      mission: "Our mission is to provide quality education and vocational training to underprivileged communities, enabling them to break the cycle of poverty and build sustainable livelihoods. We envision a society where every individual has access to education and skills training.",
+      
+      achievements: "Since our establishment in 2010, Max Green Skill Development Organization has impacted thousands of lives across Sindh. We have established multiple education centers, provided vocational training to youth and women, and partnered with government and international organizations to expand our reach and impact.",
+      
+      contact: "For more information about Max Green Skill Development Organization, you can contact us at our office in Karachi. You can also reach out to Junaid Ul Haque Sheikh for website development and technical support at plus nine two three three five nine zero three three five five four or plus nine two three three four three zero four six five two five."
+    };
+    
+    // Set up speech properties
+    speech.volume = 1;
+    speech.rate = speechRate;
+    speech.pitch = 1;
+    
+    // Play welcome message by default
+    document.getElementById('voiceBtn').addEventListener('click', () => {
+      playMessage('welcome');
+    });
+    
+    // Play custom message
+    document.getElementById('customVoiceBtn').addEventListener('click', () => {
+      const customText = document.getElementById('customMessage').value;
+      if (customText.trim() !== '') {
+        speech.text = customText;
+        playSpeech();
+      } else {
+        alert('Please enter a custom message first.');
+      }
+    });
+    
+    // Message option click handlers
+    document.querySelectorAll('.message-option').forEach(option => {
+      option.addEventListener('click', () => {
+        const messageType = option.dataset.message;
+        playMessage(messageType);
+      });
+    });
+    
+    // Control buttons
+    document.getElementById('pauseBtn').addEventListener('click', () => {
+      window.speechSynthesis.pause();
+      updateButtonState('paused');
+    });
+    
+    document.getElementById('resumeBtn').addEventListener('click', () => {
+      window.speechSynthesis.resume();
+      updateButtonState('playing');
+    });
+    
+    document.getElementById('stopBtn').addEventListener('click', () => {
+      window.speechSynthesis.cancel();
+      updateButtonState('stopped');
+    });
+    
+    document.getElementById('speedDownBtn').addEventListener('click', () => {
+      if (speechRate > 0.5) {
+        speechRate -= 0.1;
+        speech.rate = speechRate;
+        document.getElementById('speedValue').textContent = speechRate.toFixed(1);
+      }
+    });
+    
+    document.getElementById('speedUpBtn').addEventListener('click', () => {
+      if (speechRate < 2.0) {
+        speechRate += 0.1;
+        speech.rate = speechRate;
+        document.getElementById('speedValue').textContent = speechRate.toFixed(1);
+      }
+    });
+    
+    // Function to play a specific message
+    function playMessage(messageType) {
+      if (messages[messageType]) {
+        speech.text = messages[messageType];
+        playSpeech();
+      }
+    }
+    
+    // Function to play speech
+    function playSpeech() {
+      window.speechSynthesis.cancel(); // Stop any current speech
+      window.speechSynthesis.speak(speech);
+      updateButtonState('playing');
+      
+      // Reset button when speech ends
+      speech.onend = function() {
+        updateButtonState('stopped');
+      };
+    }
+    
+    // Function to update button state
+    function updateButtonState(state) {
+      const voiceBtn = document.getElementById('voiceBtn');
+      
+      if (state === 'playing') {
+        voiceBtn.innerHTML = '<i class="fas fa-pause"></i> Playing...';
+        voiceBtn.disabled = false;
+      } else if (state === 'paused') {
+        voiceBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+        voiceBtn.disabled = false;
+      } else {
+        voiceBtn.innerHTML = '<i class="fas fa-play"></i> Play Welcome Message';
+        voiceBtn.disabled = false;
+      }
+    }
+    
+    // Add animation to elements when they come into view
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+    
+    // Observe all content cards
+    document.querySelectorAll('.content-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(card);
+    });
+  </script>
+  
+  <!-- Font Awesome for icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+</body>
+</html>v<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Voice Assistant — Max Green Skill Development Organization</title>
+  <style>
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #2c7744;
+      --secondary: #4a9c5f;
+      --accent: #16a085;
+      --light: #e8f6f3;
+      --dark: #1e3a28;
+      --rainbow-1: #FF6B6B;
+      --rainbow-2: #FFD166;
+      --rainbow-3: #06D6A0;
+      --rainbow-4: #118AB2;
+      --rainbow-5: #073B4C;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Header Styles */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--dark);
+      padding: 1.5rem 0;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+    }
+    
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .logo {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--rainbow-3), var(--rainbow-4));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-4));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShine 3s ease-in-out infinite alternate;
+    }
+    
+    @keyframes textShine {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+    
+    .tagline {
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      background-color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    
+    nav a:hover, nav a.active {
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      flex: 1;
+    }
+    
+    .content-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform 0.3s ease;
+    }
+    
+    .content-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .content-card h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .content-card h2 i {
+      color: var(--accent);
+    }
+    
+    .content-card p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    
+    /* AI Voice Section */
+    .ai-voice-container {
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .voice-animation {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 2rem;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .voice-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      animation: voicePulse 2s infinite;
+    }
+    
+    .voice-circle:nth-child(1) {
+      width: 100%;
+      height: 100%;
+      animation-delay: 0s;
+    }
+    
+    .voice-circle:nth-child(2) {
+      width: 80%;
+      height: 80%;
+      animation-delay: 0.2s;
+    }
+    
+    .voice-circle:nth-child(3) {
+      width: 60%;
+      height: 60%;
+      animation-delay: 0.4s;
+    }
+    
+    .voice-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      z-index: 10;
+    }
+    
+    @keyframes voicePulse {
+      0% {
+        transform: scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.5);
+        opacity: 0;
+      }
+    }
+    
+    .voice-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-4));
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      margin: 1rem 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      font-size: 1.1rem;
+    }
+    
+    .voice-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(0,0,0,0.2);
+      background: linear-gradient(45deg, var(--rainbow-4), var(--rainbow-3));
+    }
+    
+    .voice-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .voice-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .control-btn {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--light);
+      border-radius: 30px;
+      padding: 0.7rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .control-btn:hover {
+      background: var(--light);
+      transform: translateY(-2px);
+    }
+    
+    /* Voice Messages */
+    .voice-messages {
+      margin-top: 2rem;
+      text-align: left;
+    }
+    
+    .message-option {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--accent);
+    }
+    
+    .message-option:hover {
+      background: rgba(255, 255, 255, 1);
+      transform: translateX(5px);
+    }
+    
+    /* Footer */
+    footer {
+      background: rgba(30, 58, 40, 0.9);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      backdrop-filter: blur(10px);
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.2s; opacity: 0; }
+    .delay-2 { animation-delay: 0.4s; opacity: 0; }
+    .delay-3 { animation-delay: 0.6s; opacity: 0; }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav {
+        margin-top: 1.5rem;
+        justify-content: center;
+      }
+      
+      h1 {
+        font-size: 1.6rem;
+      }
+      
+      .voice-controls {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .control-btn {
+        width: 80%;
+      }
+    }
+    
+    /* Rainbow Elements */
+    .rainbow-text {
+      background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% 300%;
+      animation: rainbow 5s ease infinite;
+    }
+    
+    @keyframes rainbow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo-container">
+        <div class="logo">MG</div>
+        <div>
+          <h1>AI Voice Assistant</h1>
+          <p class="tagline">Max Green Skill Development Organization</p>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+        <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+        <a href="aivoice.html" class="active"><i class="fas fa-robot"></i> AI Voice</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- AI Voice Introduction -->
+    <div class="content-card fade-in">
+      <h2><i class="fas fa-robot"></i> AI Voice Assistant</h2>
+      <p>Welcome to the MGSDO AI Voice Assistant. This interactive feature allows you to listen to information about our organization, programs, and initiatives using advanced text-to-speech technology.</p>
+      
+      <div class="rainbow-border" style="margin: 2rem 0; padding: 3px; border-radius: 15px; background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5)); background-size: 300% 300%; animation: rainbow 5s ease infinite;">
+        <div style="background: white; border-radius: 12px; padding: 1.5rem;">
+          <h3 class="rainbow-text">How It Works</h3>
+          <p>Simply select a message option below and click the play button to hear the AI voice. You can adjust the voice settings using the controls provided.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Voice Interface -->
+    <div class="content-card fade-in delay-1">
+      <h2><i class="fas fa-microphone-alt"></i> Voice Interface</h2>
+      
+      <div class="ai-voice-container">
+        <div class="voice-animation">
+          <div class="voice-circle"></div>
+          <div class="voice-circle"></div>
+          <div class="voice-circle"></div>
+          <div class="voice-icon">
+            <i class="fas fa-microphone"></i>
+          </div>
+        </div>
+        
+        <p>Click the button below to hear the AI welcome message:</p>
+        
+        <button id="voiceBtn" class="voice-btn">
+          <i class="fas fa-play"></i> Play Welcome Message
+        </button>
+        
+        <div class="voice-controls">
+          <button class="control-btn" id="pauseBtn">
+            <i class="fas fa-pause"></i> Pause
+          </button>
+          <button class="control-btn" id="resumeBtn">
+            <i class="fas fa-play"></i> Resume
+          </button>
+          <button class="control-btn" id="stopBtn">
+            <i class="fas fa-stop"></i> Stop
+          </button>
+          <button class="control-btn" id="speedDownBtn">
+            <i class="fas fa-tachometer-alt"></i> Slower
+          </button>
+          <button class="control-btn" id="speedUpBtn">
+            <i class="fas fa-tachometer-alt"></i> Faster
+          </button>
+        </div>
+        
+        <div style="margin-top: 1rem;">
+          <p>Voice Speed: <span id="speedValue">1.0</span>x</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Voice Message Options -->
+    <div class="content-card fade-in delay-2">
+      <h2><i class="fas fa-comment-dots"></i> Message Options</h2>
+      <p>Select from these pre-defined messages to hear information about MGSDO:</p>
+      
+      <div class="voice-messages">
+        <div class="message-option" data-message="welcome">
+          <h3><i class="fas fa-star"></i> Welcome Message</h3>
+          <p>Introduction to Max Green Skill Development Organization</p>
+        </div>
+        
+        <div class="message-option" data-message="programs">
+          <h3><i class="fas fa-graduation-cap"></i> Our Programs</h3>
+          <p>Information about NFE, SEF, NAVTTC, and BBSHRRDB programs</p>
+        </div>
+        
+        <div class="message-option" data-message="mission">
+          <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+          <p>MGSDO's mission and vision for community development</p>
+        </div>
+        
+        <div class="message-option" data-message="achievements">
+          <h3><i class="fas fa-trophy"></i> Our Achievements</h3>
+          <p>Key milestones and impact of MGSDO since 2010</p>
+        </div>
+        
+        <div class="message-option" data-message="contact">
+          <h3><i class="fas fa-address-book"></i> Contact Information</h3>
+          <p>How to get in touch with MGSDO for collaboration</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Message -->
+    <div class="content-card fade-in delay-3">
+      <h2><i class="fas fa-edit"></i> Custom Message</h2>
+      <p>Enter your own text to be converted to speech:</p>
+      
+      <div style="margin-top: 1.5rem;">
+        <textarea id="customMessage" rows="4" style="width: 100%; padding: 1rem; border: 1px solid var(--light); border-radius: 10px; font-family: inherit; resize: vertical;" placeholder="Type your message here...">Max Green Skill Development Organization is empowering communities through education and skills development.</textarea>
+        
+        <div style="margin-top: 1rem; text-align: center;">
+          <button id="customVoiceBtn" class="voice-btn">
+            <i class="fas fa-play-circle"></i> Play Custom Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Max Green Skill Development Organization | AI Voice Feature</p>
+    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Empowering Communities Through Technology & Innovation</p>
+  </footer>
+
+  <script>
+    // Speech synthesis setup
+    let speech = new SpeechSynthesisUtterance();
+    let voices = [];
+    let speechRate = 1.0;
+    
+    // Initialize voices
+    function loadVoices() {
+      voices = window.speechSynthesis.getVoices();
+      // Try to find a suitable voice
+      const preferredVoices = ['Microsoft Zira', 'Google UK English Female', 'Google US English'];
+      for (let voice of voices) {
+        if (preferredVoices.includes(voice.name)) {
+          speech.voice = voice;
+          break;
+        }
+      }
+      // Fallback to first available voice
+      if (!speech.voice && voices.length > 0) {
+        speech.voice = voices[0];
+      }
+    }
+    
+    // Load voices when they become available
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices();
+    
+    // Message definitions
+    const messages = {
+      welcome: "Welcome to Max Green Skill Development Organization. Founded in 2010 under the visionary leadership of Sir Munsif Ali Lashari, MGSDO is dedicated to empowering communities through education, skills, and social development across Sindh and Pakistan.",
+      
+      programs: "Max Green Skill Development Organization runs four major programs: Non-Formal Education or NFE, which provides literacy and life skills to out-of-school youth and adults. Sindh Education Foundation or SEF partnership, which focuses on quality education for underprivileged children. NAVTTC vocational training programs for employment and entrepreneurship. And BBSHRRDB technical training for sustainable livelihoods.",
+      
+      mission: "Our mission is to provide quality education and vocational training to underprivileged communities, enabling them to break the cycle of poverty and build sustainable livelihoods. We envision a society where every individual has access to education and skills training.",
+      
+      achievements: "Since our establishment in 2010, Max Green Skill Development Organization has impacted thousands of lives across Sindh. We have established multiple education centers, provided vocational training to youth and women, and partnered with government and international organizations to expand our reach and impact.",
+      
+      contact: "For more information about Max Green Skill Development Organization, you can contact us at our office in Karachi. You can also reach out to Junaid Ul Haque Sheikh for website development and technical support at plus nine two three three five nine zero three three five five four or plus nine two three three four three zero four six five two five."
+    };
+    
+    // Set up speech properties
+    speech.volume = 1;
+    speech.rate = speechRate;
+    speech.pitch = 1;
+    
+    // Play welcome message by default
+    document.getElementById('voiceBtn').addEventListener('click', () => {
+      playMessage('welcome');
+    });
+    
+    // Play custom message
+    document.getElementById('customVoiceBtn').addEventListener('click', () => {
+      const customText = document.getElementById('customMessage').value;
+      if (customText.trim() !== '') {
+        speech.text = customText;
+        playSpeech();
+      } else {
+        alert('Please enter a custom message first.');
+      }
+    });
+    
+    // Message option click handlers
+    document.querySelectorAll('.message-option').forEach(option => {
+      option.addEventListener('click', () => {
+        const messageType = option.dataset.message;
+        playMessage(messageType);
+      });
+    });
+    
+    // Control buttons
+    document.getElementById('pauseBtn').addEventListener('click', () => {
+      window.speechSynthesis.pause();
+      updateButtonState('paused');
+    });
+    
+    document.getElementById('resumeBtn').addEventListener('click', () => {
+      window.speechSynthesis.resume();
+      updateButtonState('playing');
+    });
+    
+    document.getElementById('stopBtn').addEventListener('click', () => {
+      window.speechSynthesis.cancel();
+      updateButtonState('stopped');
+    });
+    
+    document.getElementById('speedDownBtn').addEventListener('click', () => {
+      if (speechRate > 0.5) {
+        speechRate -= 0.1;
+        speech.rate = speechRate;
+        document.getElementById('speedValue').textContent = speechRate.toFixed(1);
+      }
+    });
+    
+    document.getElementById('speedUpBtn').addEventListener('click', () => {
+      if (speechRate < 2.0) {
+        speechRate += 0.1;
+        speech.rate = speechRate;
+        document.getElementById('speedValue').textContent = speechRate.toFixed(1);
+      }
+    });
+    
+    // Function to play a specific message
+    function playMessage(messageType) {
+      if (messages[messageType]) {
+        speech.text = messages[messageType];
+        playSpeech();
+      }
+    }
+    
+    // Function to play speech
+    function playSpeech() {
+      window.speechSynthesis.cancel(); // Stop any current speech
+      window.speechSynthesis.speak(speech);
+      updateButtonState('playing');
+      
+      // Reset button when speech ends
+      speech.onend = function() {
+        updateButtonState('stopped');
+      };
+    }
+    
+    // Function to update button state
+    function updateButtonState(state) {
+      const voiceBtn = document.getElementById('voiceBtn');
+      
+      if (state === 'playing') {
+        voiceBtn.innerHTML = '<i class="fas fa-pause"></i> Playing...';
+        voiceBtn.disabled = false;
+      } else if (state === 'paused') {
+        voiceBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+        voiceBtn.disabled = false;
+      } else {
+        voiceBtn.innerHTML = '<i class="fas fa-play"></i> Play Welcome Message';
+        voiceBtn.disabled = false;
+      }
+    }
+    
+    // Add animation to elements when they come into view
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+    
+    // Observe all content cards
+    document.querySelectorAll('.content-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(card);
+    });
+  </script>
+  
+  <!-- Font Awesome for icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+</body>
+</html>
